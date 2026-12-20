@@ -39,7 +39,7 @@ const anatomy=(()=>{
  }
  function render(c,t,selected){
 
-  const beat=Math.pow((1+Math.cos(t*.0075))/2,9),air=.5-.5*Math.cos(t*.00136);
+  const beat=cardiacPhase(t).squeeze,air=.5-.5*Math.cos(t*.00136);
   c.save();c.lineCap='round';c.lineJoin='round';
   for(const [direction,line] of paths){
    c.beginPath();line.forEach(([x,y])=>c.lineTo(x,y));
@@ -88,16 +88,7 @@ function lens(c,i,t){
  grad.addColorStop(0,'#155479');grad.addColorStop(1,'#02132c');c.fillStyle=grad;c.fillRect(0,0,320,320);
  c.lineCap='round';c.lineJoin='round';
  if(i===0){
-  c.translate(160,153);c.rotate(-.19);
-  for(let s of [-1,1]){
-   c.save();c.scale(s,1);let color=s<0?cyan:coral;
-   path('M10 -18 Q-4 -90 37 -91 Q100 -93 76 -15',color,9,color+'45');
-   c.scale(1-.24*beat,1-.17*beat);
-   path('M10 -13 Q0 100 34 121 Q123 54 77 -13',color,13,color+'35');
-   let k=35*(1-beat);path('M10 -14 L'+(41-k*.6)+' '+k+' M76 -14 L'+(43+k*.6)+' '+k,'#fff',6);
-   for(let j=0;j<9;j++)dot(40+13*Math.sin(j*4),-63+(t*.105+j*19)%138,3,color);
-   c.restore()
-  }
+  pump(c,t,path,dot);
  }else if(i===1){
   for(let j=0;j<8;j++)dot(160,160,142-j*8+beat*3,['#611e36','#d36659','#983647','#b24c51','#f49178','#ae4248','#792439','#330d29'][j]);
   for(let j=0;j<42;j++){
@@ -163,4 +154,60 @@ function lens(c,i,t){
   }
  }
  c.restore()
+}
+// Slowed four-chamber schematic. Both ventricles share one contraction clock.
+function cardiacPhase(t){
+ const p=t%2200/2200;
+ const ramp=(a,b)=>{const u=Math.max(0,Math.min(1,(p-a)/(b-a)));return u*u*(3-2*u)};
+ return {p,squeeze:ramp(.51,.79)-ramp(.84,1),inlet:ramp(0,.08)-ramp(.4,.49),outlet:ramp(.51,.57)-ramp(.77,.83)};
+}
+function pump(c,t,path,dot){
+ const {p,squeeze:k,inlet,outlet}=cardiacPhase(t);
+ const blue='#61ddff',red='#ff897b';
+ function tube(d,col,w){
+  path(d,'#07192e',w+6);path(d,col,w);path(d,'#07173299',w*.58);
+ }
+ function flow(points,progress,color){
+  if(progress<0||progress>1)return;
+  for(let j=0;j<5;j++){
+   let u=progress*1.6-j*.15;
+   if(u<0||u>1)continue;
+   const v=1-u;
+   const xy=axis=>v*v*v*points[axis]+3*v*v*u*points[axis+2]+3*v*u*u*points[axis+4]+u*u*u*points[axis+6];
+   c.globalAlpha=Math.min(1,u*12,v*12);dot(xy(0),xy(1),5,color);dot(xy(0),xy(1),2.6,'white');
+  }
+  c.globalAlpha=1;
+ }
+ c.save();c.translate(160,158);c.rotate(-.16);c.translate(-160,-158);
+ const wall=c.createLinearGradient(56,180,254,200);
+ wall.addColorStop(0,'#214e81');wall.addColorStop(.5,'#743245');wall.addColorStop(1,'#cf4c50');
+ c.save();c.translate(160,142);c.scale(1-.09*k,1-.13*k);c.translate(-160,-142);
+ c.shadowColor='#ff65594a';c.shadowBlur=18;
+ path('M66 129C47 61 116 67 154 100C220 51 279 102 263 178C253 233 217 288 191 286C129 277 47 206 66 129Z','#ffb49b99',3,wall);
+ c.restore();
+ tube('M80 43Q77 72 95 100',blue,22);
+ tube('M270 79L231 104',red,21);
+ tube('M167 174C165 122 157 59 197 51Q232 45 230 82',red,28);
+ for(const [x,y] of [[177,60],[196,50],[214,52]])path('M'+x+' '+y+'l-3 -19',red,9);
+ tube('M140 168C132 128 162 54 110 58L88 63',blue,22);
+ for(const side of [-1,1]){
+  c.save();c.translate(155,0);c.scale(side,1);
+  const col=side<0?blue:red;
+  const g=c.createRadialGradient(56,132,2,53,156,111);
+  g.addColorStop(0,side<0?'#39b9ee':'#f75552');g.addColorStop(1,side<0?'#052952':'#510c32');
+  const a=6*Math.sin(p*Math.PI*2);
+  path('M31 140 C13 '+(65+a)+' 113 '+(68+a)+' 83 140Z',col,5,g);
+  c.save();c.translate(10,143);c.scale(1-.28*k,1-.37*k);c.translate(-10,-143);
+  path(side<0?'M10 146Q-4 205 -15 246C15 237 99 195 83 144':'M10 146Q10 213 41 264C62 257 112 179 83 144',col,6,g);
+  c.restore();
+  const y=147+24*inlet;
+  path('M30 140L'+(56-19*inlet)+' '+y+' M83 140L'+(56+19*inlet)+' '+y,'#fff3d8',5);
+  path('M4 136L'+(14-8*outlet)+' '+(131-12*outlet)+' M24 136L'+(14+8*outlet)+' '+(131-12*outlet),'#fff3d8',4);
+  flow([57,102,55,143,62,160,43,204],(p-.02)/.42,col);
+  flow([42,182,13,170,12,137,16,96],(p-.51)/.24,col);
+  c.restore();
+ }
+ flow([137,100,140,60,120,56,94,63],(p-.61)/.23,blue);
+ flow([171,100,179,45,205,44,226,57],(p-.61)/.23,red);
+ c.restore();
 }

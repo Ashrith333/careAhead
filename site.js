@@ -58,7 +58,7 @@ document.querySelectorAll('#people details').forEach((d,i)=>d.ontoggle=()=>{
 });
 
 const topics=[
- [255,313,31,31,'2D echocardiogram','How well does my heart pump?','Watch the chambers squeeze and refill. An ultrasound shows how the heart walls move and how the valves open and close.','Your doctor checks valve movement and the fraction of blood the left ventricle pumps out with each beat, then compares earlier scans if available.','Heart pump'],
+ [255,313,31,31,'2D echocardiogram','How well does my heart pump?','Watch the lower chambers fill, then squeeze. Blue shows blood heading to the lungs. Red shows oxygen-rich blood heading to the body. An echo shows how the walls and valves move.','Your doctor checks valve movement and the fraction of blood the left ventricle pumps out with each beat, then compares earlier scans if available.','Heart pump'],
  [271,303,19,22,'Coronary calcium CT','Is there calcium in my heart arteries?','The bright flecks represent calcium in plaque in the artery wall. A CT scan measures this build-up. The score alone cannot tell you how blocked an artery is.','When a prevention decision is uncertain, your doctor may use the score alongside cholesterol, blood pressure and family history.','Calcium'],
  [248,295,31,29,'Electrocardiogram · ECG','Is my heartbeat regular?','Each cluster of waves records electrical activity during a heartbeat. The spacing between beats helps reveal rhythm changes.','Your doctor compares the tracing with symptoms. If episodes come and go, they may suggest monitoring for longer.','Rhythm'],
  [302,403,22,25,'Blood and urine tests','How well are my kidneys filtering?','The filter lets waste pass while keeping most proteins in the blood. Blood creatinine helps estimate filtration (eGFR). A urine test checks for leaking albumin.','Your doctor reviews both results over time and may repeat a test to see if a change persists.','Kidneys'],
@@ -143,6 +143,7 @@ const zoom=$('#zoom').getContext('2d');
 function paintLenses(t){
  lenses.forEach(({c},i)=>lens(c,topics[i][10],t));
  lens(zoom,topics[selected][10],t);
+ if(topics[selected][10]===0)$('#phases').classList.toggle('pumping',cardiacPhase(t).p>=.5);
 }
 let selected=0,playing=!reduced,visible=false,frame;
 const canvas=$('#human'),ctx=canvas.getContext('2d');
@@ -221,6 +222,8 @@ function selectTest(i){
  const [, , , ,title,question,shows,review]=topics[i];
  $('#measure').textContent=topics[i][9];
  $('#shows').classList.toggle('urgent',/112|emergency|urgent/i.test(shows));
+ $('#phases').hidden=topics[i][10]!==0;
+ $('#zoom').classList.toggle('heartZoom',topics[i][10]===0);
  $('#test').textContent=title;
  $('#question').textContent=question;
  $('#shows').textContent=shows;

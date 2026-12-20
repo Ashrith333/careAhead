@@ -480,3 +480,9 @@ html:has(#topicSheet[open]){overflow:hidden}
 .pilot p{font-size:clamp(17px,1.35vw,20px);line-height:1.48;text-wrap:pretty}
 #partners .pilot .cta{white-space:nowrap}
 @media(max-width:740px){#partners .pilot .cta{margin-top:4px}.pilot small{font-size:11px}}
+#zoom.heartZoom{width:39%;box-shadow:0 0 24px #5dbaff29;border-color:#69cdf38a}
+#phases{display:flex;gap:12px;margin-top:14px;font-size:14px;color:#a0afbf}
+#phases span:before{content:"";display:inline-block;width:7px;height:7px;background:currentColor;border-radius:50%;margin-right:5px}
+#phases:not(.pumping) span:first-child{color:#77e7ff}
+#phases.pumping span:last-child{color:#ffab96}
+@media(max-width:520px){#zoom.heartZoom{width:36%}#phases{font-size:12px;gap:7px}}
