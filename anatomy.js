@@ -1,6 +1,6 @@
 // Stylised, illustrative motion only. Timing is independent of sample readings.
 const anatomy=(()=>{
- const cellContext=document.querySelector('#cells').getContext('2d');
+
  const paths=[];
  for(const side of [-1,1]){
   for(const branch of [
@@ -38,7 +38,7 @@ const anatomy=(()=>{
    c.strokeStyle=color;c.lineWidth=width;c.stroke(new Path2D(path));
  }
  function render(c,t,selected){
-  detail(cellContext,t);
+
   const beat=Math.pow((1+Math.cos(t*.0075))/2,9),air=.5-.5*Math.cos(t*.00136);
   c.save();c.lineCap='round';c.lineJoin='round';
   for(const [direction,line] of paths){
@@ -72,5 +72,73 @@ const anatomy=(()=>{
   pipe(c,'M-19 -6 Q12 -15 19 30 M5 -6 L21 -10 M12 5 L4 12 M-6 -9 L-6 1','#ffc6ae',1.6);
   c.restore();
  }
- return render;
+ render.cells=detail;return render;
 })();
+// Magnified educational illustrations, in a 320-unit circular viewport.
+function lens(c,i,t){
+ c.save();c.scale(c.canvas.width/320,c.canvas.width/320);
+ const beat=Math.pow(.5+.5*Math.cos(t*.0075),6),air=.5-.5*Math.cos(t*.00136);
+ const cyan='#88f4ff',coral='#ff8f77',gold='#ffe298';
+ function path(d,col,w=4,fill){
+  const p=new Path2D(d);if(fill){c.fillStyle=fill;c.fill(p)}
+  c.lineWidth=w;c.strokeStyle=col;c.stroke(p)
+ }
+ function dot(x,y,r,col){c.fillStyle=col;c.beginPath();c.arc(x,y,r,0,7);c.fill()}
+ const grad=c.createRadialGradient(130,114,0,160,160,180);
+ grad.addColorStop(0,'#155479');grad.addColorStop(1,'#02132c');c.fillStyle=grad;c.fillRect(0,0,320,320);
+ c.lineCap='round';c.lineJoin='round';
+ if(i===0){
+  c.translate(160,153);c.rotate(-.19);
+  for(let s of [-1,1]){
+   c.save();c.scale(s,1);let color=s<0?cyan:coral;
+   path('M10 -18 Q-4 -90 37 -91 Q100 -93 76 -15',color,9,color+'45');
+   c.scale(1-.24*beat,1-.17*beat);
+   path('M10 -13 Q0 100 34 121 Q123 54 77 -13',color,13,color+'35');
+   let k=35*(1-beat);path('M10 -14 L'+(41-k*.6)+' '+k+' M76 -14 L'+(43+k*.6)+' '+k,'#fff',6);
+   for(let j=0;j<9;j++)dot(40+13*Math.sin(j*4),-63+(t*.105+j*19)%138,3,color);
+   c.restore()
+  }
+ }else if(i===1){
+  for(let j=0;j<8;j++)dot(160,160,142-j*8+beat*3,['#611e36','#d36659','#983647','#b24c51','#f49178','#ae4248','#792439','#330d29'][j]);
+  for(let j=0;j<42;j++){
+   let a=j*.073-1.46,r=102+Math.sin(j*42)*9;
+   if(j>15&&j<32)continue;
+   dot(160+Math.cos(a)*r,160+Math.sin(a)*r,7+j%6,j%3?'#fff4dc':'#eab993')
+  }
+  c.rotate(0);c.strokeStyle='#ffffff85';c.lineWidth=2;c.beginPath();c.arc(160,160,128,t*.002,t*.002+1);c.stroke();
+ }else if(i===2){
+  for(let j=0;j<320;j+=24)path('M0 '+j+'h320 M'+j+' 0v320','#7bddff24',1);
+  const d='M-10 166H68q14 -31 28 0h20l12 21 19 -127 18 186 17 -80h18q22 -63 45 0H330';
+  path(d,'#52a5b7',5);c.shadowColor=cyan;c.shadowBlur=12;
+  c.setLineDash([135,515]);c.lineDashOffset=135-(t%1600)*.46;path(d,cyan,8)
+ }else if(i===3){
+  path('M40 102 C50 230 247 240 284 100 M59 110 C69 198 235 224 265 103',cyan,8);
+  for(let j=0;j<5;j++)path('M60 97 Q'+(85+j*35)+' '+(255-j*10)+' 217 79 Q'+(104+j*39)+' 28 70 151',j%2?coral:'#ec5f5f',9);
+  for(let j=0;j<18;j++)dot(104+j*6,175+(t*.044+j*18)%120,4,cyan);
+  for(let j=0;j<6;j++)dot(80+(t*.06+j*36)%150,115+22*Math.sin(j+t*.003),9,gold)
+ }else if(i===4){
+  c.translate(160,60);
+  for(let s of [-1,1]){
+   c.save();c.scale(s*(.86+.13*air),.81+.19*air);
+   path('M12 43 C35 -7 84 -9 113 135 Q144 252 14 193Z',cyan,5,'#29c0cf66');
+   path('M0 -22V54L65 128M36 95L74 73M64 126L48 163M64 126L91 157',cyan,9);
+   for(let j=0;j<6;j++)dot(12+j*10,44+j*12+air*30,4,'white');c.restore()
+  }
+ }else if(i===5){
+  const gap=40+beat*33;
+  for(let s of [-1,1]){
+   c.save();c.translate(160,160);c.scale(1,s);
+   const d='M-165 39 Q-16 '+(2*gap-39)+' 165 39';
+   path(d,'#a83a4e',45);path(d,coral,15);
+   path('M0 10V'+(gap-11)+'m-10 -11 10 11 10 -11',cyan,5);c.restore()
+  }
+  for(let j=0;j<10;j++)dot((j*41+t*.09)%370-24,160+Math.sin(j*5)*11,6,coral)
+ }else{
+  anatomy.cells(c,t);
+  if(i===6)for(let j=27;j<44;j++){
+   const z=.22+.8*j/44,x=((j*173+t*.052*z)%438)-59,y=156+Math.sin(j*3.71)*132+27*Math.sin(x/95+j);
+   dot(x+12*z,y,6*z,gold);
+  }
+ }
+ c.restore()
+}

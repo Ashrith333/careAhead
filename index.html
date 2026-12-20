@@ -3,11 +3,11 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>careAhead — Preventive care at home</title>
 <meta name="description" content="Home visits, doctor consultations and regular follow-ups for your family.">
-<link rel="icon" href="mark.svg?v=0f7dff45"><link rel="stylesheet" href="style.css?v=0f7dff45">
+<link rel="icon" href="mark.svg?v=atlas1"><link rel="stylesheet" href="style.css?v=atlas1">
 <meta name="theme-color" content="#002855">
-<script defer src="anatomy.js?v=0f7dff45"></script><script defer src="site.js?v=0f7dff45"></script></head>
+<script defer src="anatomy.js?v=atlas1"></script><script defer src="site.js?v=atlas1"></script></head>
 <body id="home">
-<header><a class="logo" href="#home" aria-label="CareAhead home">care<img width="40" height="40" src="mark.svg?v=0f7dff45" alt="A">head</a>
+<header><a class="logo" href="#home" aria-label="CareAhead home"><span class="word" aria-hidden="true"><span>c</span><img src="mark.svg?v=atlas1" alt=""><span>re</span><span>head<i>.</i></span></span></a>
 <nav id="links"><a href="#people">For individuals</a><a href="#partners">For insurers</a><a href="#tech">Technology</a><a href="#faq">FAQs</a><button data-open="staff">Staff login</button></nav>
 <button class="cta" data-open="contact">Get in touch</button>
 <button id="menu" aria-expanded="false" aria-controls="links">Menu</button></header>
@@ -30,15 +30,19 @@
 <button class="availability" data-open="contact">Check availability in your area</button></div>
 <img id="portrait" src="visit.webp" alt="A care team member visiting an older woman">
 </section>
-<section id="tech"><div class="wrap split">
-<div class="visual"><canvas width="960" height="1100" aria-label="Illustrative human figure highlighting the selected health topic"></canvas><span id="tag">Heart health</span><div class="scope"><canvas id="cells" width="320" height="320" aria-label="Illustration of blood cells flowing through a vessel"></canvas><span>Blood flow</span></div><button id="motion">Pause animation</button></div>
-<div><small>Inside careAhead · Interactive concept</small><h2>See the change.<br>Know what’s next.</h2>
-<p>Choose a health signal to see how AI could highlight changes for your doctor to review.</p>
-<div class="topics"><button aria-pressed="true">Heart health</button><button aria-pressed="false">Blood sugar</button><button aria-pressed="false">Sleep</button><button aria-pressed="false">Mobility</button><button aria-pressed="false">Breathing</button></div>
-<div class="trace"><div><b id="unit"></b><span>Simulated · 6 weeks</span></div>
-<svg viewBox="0 0 360 98" role="img" aria-label="Sample trend from week one to week six"><defs><linearGradient id="wash" x2="0" y2="1"><stop stop-color="#77e7e5" stop-opacity=".28"/><stop offset="1" stop-color="#77e7e5" stop-opacity=".01"/></linearGradient></defs>
-<path d="M6 20H354 M6 50H354 M6 80H354" stroke="#ffffff22"/><path id="area" fill="url(#wash)"/><path id="line" pathLength="1" stroke="#84e6ef" fill="none" stroke-width="2.5"/><g id="nodes"></g></svg></div>
-<div aria-live="polite" class="insight"><h3 id="signal">A change in blood pressure</h3><p id="next">Several readings differ from your usual range. Your team checks how they were taken and sends the trend to your doctor for review.</p></div></div>
+<section id="tech"><div class="wrap">
+<small>Inside careAhead &nbsp; / &nbsp; Interactive demo</small>
+<h2>What do your tests tell you?</h2>
+<p>Choose a circle to explore what your doctor looks for.</p>
+<div class="atlas"><div class="wheel">
+<canvas id="human" width="960" height="1100" aria-hidden="true"></canvas>
+<div id="orbit"></div></div>
+<div class="focus">
+<div class="reading" aria-live="polite"><div class="testline"><canvas id="zoom" width="320" height="320" aria-hidden="true"></canvas><div><strong id="test"></strong><h3 id="question"></h3></div></div>
+<p id="shows"></p><div class="review"><strong>What comes next</strong><p id="review"></p></div></div>
+<div class="stepper"><button id="motion">Pause animation</button><button id="advance">Next test →</button></div>
+</div></div>
+<p class="caveat">Illustrations only. A doctor decides which tests you need. AI could help organise results over time for your doctor to review.</p>
 </div></section>
 <section id="partners" class="wrap">
 <small>For insurers &amp; employers</small>
@@ -65,8 +69,8 @@
 <details><summary>What about tests and insurance?</summary><p>A doctor can advise which tests are appropriate. Contact us to confirm what is included for you. CareAhead is a care service. Insurance coverage depends on your policy and insurer.</p></details>
 <details><summary>Can I use this in an emergency?</summary><p>No. For an emergency, contact local emergency services immediately. Do not wait for a reply from CareAhead.</p></details>
 <details><summary>How do I get started?</summary><p>Tell us your neighbourhood and a good time to speak. Please leave medical information out of your enquiry.</p><button class="cta" data-open="contact">Contact us</button></details>
-</div></section><section class="closing"><div class="seal" aria-hidden="true"><img src="mark.svg?v=0f7dff45" alt=""></div><h2>Who’s on your mind?</h2><p>Tell us who you’re looking out for. We’ll talk through the next step together.</p><button data-open="contact" class="cta">Talk to our team</button></section></main>
-<footer class="bottom"><div class="wrap"><a class="logo" href="#home">care<img width="40" height="40" src="mark.svg?v=0f7dff45" alt="A">head</a>
+</div></section><section class="closing"><h2>Who’s on your mind?</h2><p>Tell us who you’re looking out for. We’ll talk through the next step together.</p><button data-open="contact" class="cta">Talk to our team</button></section></main>
+<footer class="bottom"><div class="wrap"><a class="logo" href="#home" aria-label="CareAhead home"><span class="word" aria-hidden="true"><span>c</span><img src="mark.svg?v=atlas1" alt=""><span>re</span><span>head<i>.</i></span></span></a>
 <a href="tel:+919676936826">+91 96769 36826</a><a href="mailto:contact@careahead.in">contact@careahead.in</a><button data-open="privacy">Privacy</button></div>
 <small class="wrap">© careAhead · Illustrative AI-generated video and photos</small></footer>
 <dialog id="contact" aria-labelledby="enquiryTitle">

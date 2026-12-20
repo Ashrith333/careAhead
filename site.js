@@ -111,27 +111,33 @@ function applyCase(i){
 }
 range.forEach((e,j)=>e.value=defaults[j]);
 presets.forEach((p,i)=>p.onclick=()=>applyCase(i));applyCase(1);
-const trends=[['Systolic BP · mmHg',121,125,123,132,131,138],['Fasting glucose · mg/dL',106,111,107,121,125,130],['Sleep · hours',7.5,7.1,7.3,6.8,6.2,5.9],['Walking · minutes / day',35,32,34,29,23,21],['Breaths per minute at rest',15,14,16,16,17,18]];
-function trend(i){
- const [unit,...v]=trends[i];
- $('#unit').textContent=unit;
- const low=Math.min(...v),high=Math.max(...v);
- const pts=v.map((y,k)=>[16+k*65,84-55*(y-low)/(high-low)]);
- $('#line').setAttribute('d','M'+pts.join(' L'));
- $('#area').setAttribute('d','M'+pts.join(' L')+'V96 H16Z');
- $('#nodes').innerHTML=pts.map(([x,y],j)=>'<circle cx="'+x+'" cy="'+y+'" r="4" fill="'+(j===5?'#ff855d':'#8bf2df')+'"/><text x="'+x+'" y="'+(y-10)+'" text-anchor="middle" fill="white" font-size="12">'+v[j]+'</text>').join('');
- if(!reduced)$('#line').animate([{strokeDasharray:'0 1'},{strokeDasharray:'1 1'}],{duration:850});
-}
-trend(0);
 const topics=[
- [258,314,31,31,$('#signal').textContent,$('#next').textContent],
- [234,436,48,21,'A pattern across lab reports','Your team compares blood sugar results over time. A doctor reviews any change alongside your medicines, meals and routine.'],
- [240,117,37,28,'A change in sleep','You mention waking more often. The team brings your sleep notes and medicine history together for your next consultation.'],
- [275,785,23,27,'A shorter morning walk','You report that walking to the shops has become harder. Your doctor asks what changed and considers whether you need an assessment.'],
- [197,292,28,45,'A shift in breathing','Your care team checks how you felt during each reading. Your doctor can then decide whether a change needs further assessment.']
+ [255,313,31,31,'2D echocardiogram','How well does my heart pump?','Watch the chambers squeeze and refill. An ultrasound shows how the heart walls move and how the valves open and close.','Your doctor checks valve movement and the fraction of blood the left ventricle pumps out with each beat, then compares earlier scans if available.','Heart pump'],
+ [271,303,19,22,'Coronary calcium CT','Is there calcium in my heart arteries?','The bright flecks represent calcium in plaque in the artery wall. A CT scan measures this build-up. The score alone cannot tell you how blocked an artery is.','When a prevention decision is uncertain, your doctor may use the score alongside cholesterol, blood pressure and family history.','Calcium'],
+ [248,295,31,29,'Electrocardiogram · ECG','Is my heartbeat regular?','Each cluster of waves records electrical activity during a heartbeat. The spacing between beats helps reveal rhythm changes.','Your doctor compares the tracing with symptoms. If episodes come and go, they may suggest monitoring for longer.','Rhythm'],
+ [302,403,22,25,'Blood and urine tests','How well are my kidneys filtering?','The filter lets waste pass while keeping most proteins in the blood. Blood creatinine helps estimate filtration (eGFR). A urine test checks for leaking albumin.','Your doctor reviews both results over time and may repeat a test to see if a change persists.','Kidneys'],
+ [202,283,31,50,'Spirometry','How easily can I breathe out?','Watch the lungs fill and empty. Spirometry measures how much air you can blow out and how much comes out in the first second.','Your doctor checks the quality of each breath and compares the results with expected values and your symptoms.','Lungs'],
+ [152,263,22,30,'Blood pressure cuff','What do the two numbers mean?','The artery expands with each pulse. The first number measures pressure when your heart beats. The second measures pressure between beats.','Your care team can check cuff fit and compare repeated readings taken at rest before your doctor reviews the pattern.','Pressure'],
+ [117,421,20,28,'HbA1c blood test','How has my blood sugar changed?','The gold dots represent glucose attached to haemoglobin in red blood cells. HbA1c reflects average blood sugar over roughly three months.','Your doctor compares the result with your personal target and reviews medicines, meals and activity with you.','Blood sugar'],
+ [180,225,23,24,'Haemoglobin · Blood count','How does my blood carry oxygen?','Red cells carry oxygen from the lungs to your tissues using a protein called haemoglobin. A blood count measures how much of this protein is in your blood.','If haemoglobin is low, your doctor looks at other blood counts and symptoms to decide what could be causing it.','Oxygen']
 ];
+const lenses=topics.map((topic,i)=>{
+ const a=(i-2)*Math.PI/4,button=document.createElement('button');
+ button.style.left=(50+40*Math.cos(a))+'%';
+ button.style.top=(48+40*Math.sin(a))+'%';
+ button.innerHTML='<canvas width="144" height="144" aria-hidden="true"></canvas><span>'+topic[8]+'</span>';
+ button.setAttribute('aria-label',topic[8]+' — '+topic[4]);
+ button.onclick=()=>selectTest(i);
+ $('#orbit').append(button);
+ return {button,c:button.firstChild.getContext('2d')};
+});
+const zoom=$('#zoom').getContext('2d');
+function paintLenses(t){
+ lenses.forEach(({c},i)=>lens(c,i,t));
+ lens(zoom,selected,t);
+}
 let selected=0,playing=!reduced,visible=false,frame;
-const canvas=$('canvas'),ctx=canvas.getContext('2d');
+const canvas=$('#human'),ctx=canvas.getContext('2d');
 ctx.scale(2,2);
 const points=[];
 function segment(x,y,x2,y2,a,b,n){
@@ -181,6 +187,7 @@ function draw(t){
  }
  ctx.globalAlpha=1;
  anatomy(ctx,t,selected);
+ paintLenses(t);
  const sweep=55+(t%4500)/4500*970;
  const scan=ctx.createLinearGradient(0,sweep-110,0,sweep);
  scan.addColorStop(0,'#77efe500');scan.addColorStop(1,'#77efe53b');
@@ -199,10 +206,17 @@ function run(t){if(t-last>32){draw(t);last=t}if(visible&&playing)frame=requestAn
 function refresh(){cancelAnimationFrame(frame);draw(performance.now());if(visible&&playing)frame=requestAnimationFrame(run);$('#motion').textContent=playing?'Pause animation':'Play animation'}
 new IntersectionObserver(([entry])=>{visible=entry.isIntersecting;refresh()}).observe(canvas);
 $('#motion').onclick=()=>{playing=!playing;refresh()};
-const buttons=[...document.querySelectorAll('.topics button')];
-buttons.forEach((btn,i)=>btn.onclick=()=>{
- selected=i;trend(i);buttons.forEach((b,j)=>b.setAttribute('aria-pressed',String(i===j)));
- $('#signal').textContent=topics[i][4];$('#next').textContent=topics[i][5];
- $('#tag').textContent=btn.textContent;$('#tag').style.top=(topics[i][1]/11)+'%';refresh();
-});
-refresh();
+
+function selectTest(i){
+ selected=i;
+ const [, , , ,title,question,shows,review]=topics[i];
+ $('#test').textContent=title;
+ $('#question').textContent=question;
+ $('#shows').textContent=shows;
+ $('#review').textContent=review;
+ lenses.forEach(({button},k)=>button.setAttribute('aria-pressed',String(i===k)));
+ if(playing)$('#zoom').animate([{transform:'scale(.74)',opacity:.3},{transform:'scale(1)',opacity:1}],{duration:350});
+ refresh();
+}
+$('#advance').onclick=()=>selectTest((selected+1)%topics.length);
+selectTest(0);
