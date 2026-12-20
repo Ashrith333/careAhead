@@ -231,19 +231,3 @@ function selectTest(i){
 }
 $('#advance').onclick=()=>choose((group*8+selected+1)%allTopics.length);
 choose(0);
-
-// Illustrative full-attribution scenario, expressed in paise to preserve rounding.
-(()=>{
- const annualPaise=316440;
- const sizes=[...document.querySelectorAll('[data-size]')];
- const totals=document.querySelectorAll('[data-years]');
- function display(size){
-  sizes.forEach(b=>b.setAttribute('aria-pressed',String(b===size)));
-  totals.forEach(el=>{
-   const paise=annualPaise*Number(size.dataset.size)*Number(el.dataset.years);
-   el.textContent='₹'+(Math.round(paise/1e7)/100).toFixed(2)+' Cr';
-  });
- }
- sizes.forEach(b=>b.onclick=()=>display(b));
- display(sizes[0]);
-})();
