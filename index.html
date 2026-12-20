@@ -32,21 +32,30 @@
 </section>
 <section id="tech"><div class="wrap split">
 <div class="visual"><canvas width="960" height="1100" aria-label="Illustrative human figure highlighting the selected health topic"></canvas><span id="tag">Heart health</span><button id="motion">Pause animation</button></div>
-<div><small>Inside careAhead · Concept demo</small><h2>Small changes.<br>A closer look.</h2>
-<p>We're designing AI tools to organise readings and flag changes for your doctor. Your doctor checks the context, speaks with you and decides what needs attention.</p>
+<div><small>Inside careAhead · Interactive concept</small><h2>See the change.<br>Know what’s next.</h2>
+<p>Explore how AI could bring months of observations together for your doctor. Select a topic to see a sample review.</p>
 <div class="topics"><button aria-pressed="true">Heart health</button><button aria-pressed="false">Blood sugar</button><button aria-pressed="false">Sleep</button><button aria-pressed="false">Mobility</button></div>
+<div class="trace"><div><b id="unit"></b><span>Simulated · 6 weeks</span></div>
+<svg viewBox="0 0 360 98" role="img" aria-label="Sample trend from week one to week six"><defs><linearGradient id="wash" x2="0" y2="1"><stop stop-color="#77e7e5" stop-opacity=".28"/><stop offset="1" stop-color="#77e7e5" stop-opacity=".01"/></linearGradient></defs>
+<path d="M6 20H354 M6 50H354 M6 80H354" stroke="#ffffff22"/><path id="area" fill="url(#wash)"/><path id="line" pathLength="1" stroke="#84e6ef" fill="none" stroke-width="2.5"/><g id="nodes"></g></svg></div>
 <div aria-live="polite" class="insight"><h3 id="signal">A change in blood pressure</h3><p id="next">Several readings differ from your usual range. Your team checks how they were taken and sends the trend to your doctor for review.</p></div></div>
 </div></section>
-<section id="partners" class="wrap split"><div><small>For insurers &amp; employers</small>
+<section id="partners" class="wrap">
+<small>For insurers &amp; employers</small>
 <h2>More time at home.<br>Fewer avoidable stays.</h2>
-<p>That’s the goal of our Kurnool pilot. We want to test whether early reviews and support after discharge can reduce avoidable hospital visits.</p>
-<details><summary>How we’d measure impact</summary><p>Track first visits, seven-day follow-ups after discharge, readmissions within 30 days and member experience. Compare claims per member-month against a similar group, accounting for baseline risk, claims delays and programme costs.</p></details>
-<a class="cta" href="mailto:ashrith@careahead.in?subject=CareAhead%20partnership%20enquiry">Discuss a pilot ↗</a></div>
-<div class="model"><small>Illustrative scenario · One year</small><div id="dial"><strong id="days"></strong>hospital days avoided</div>
-<label>Fewer admissions <output id="count"></output><input id="stays" type="range" min="0" max="20" value="4"></label>
-<label>Average days per stay <output id="duration"></output><input id="length" type="range" min="1" max="10" value="5"></label>
-<p>At an assumed ₹40,000 paid per stay, that’s <b id="amount"></b> in potential avoided claims before programme costs.</p>
-<aside>Hypothetical inputs only. Actual outcomes may differ.</aside></div>
+<p>What would earlier follow-up mean for your members? Model one year of care, then test the assumptions with us in Kurnool.</p>
+<div class="bench"><b>Hypothetical scenarios · No measured outcomes</b><div id="presets"><button>Downside</button><button aria-pressed="true">Base case</button><button>Upside</button></div></div>
+<div class="panel">
+<div class="levers"><h3>Test your portfolio</h3><div id="ranges"></div></div>
+<div class="results"><div class="mainmetric"><div><span>Net claims savings</span><strong id="net"></strong><span id="roi"></span></div><div id="dial"><b id="multiple"></b>gross return</div></div>
+<div class="barlabel">Claims avoided <b id="gross"></b></div><div class="bar"><div id="saved"></div></div>
+<div class="barlabel">Programme cost <b id="cost"></b></div><div class="bar"><div id="spend"></div></div>
+<div class="kpis" id="outcomes"></div>
+<div class="retention"><b>Member retention</b><div id="renew"></div><div id="kept"></div><span>Renewals are modelled separately and excluded from savings.</span></div></div></div>
+<details><summary>How the estimates work</summary><p>Each member is assumed covered for one year. Expected admissions equal members × admissions per 1,000 ÷ 1,000. The assumed relative reduction gives avoided admissions. Multiply by average paid claim for gross savings, or by five assumed days per stay for hospital days avoided.</p>
+<p>Net savings subtract total programme cost. Gross return divides avoided claims by programme cost. ROI divides net savings by programme cost. Break-even is the minimum whole number of avoided stays needed to cover cost. The renewal estimate assumes one renewal opportunity per member and adds the selected percentage points to an illustrative 75% baseline. No CareAhead fees are quoted.</p></details>
+<details><summary>How a pilot would validate the model</summary><p>Compare paid claims per member-month with a similar group, allowing for baseline risk, benefit differences and late claims. Include changes in outpatient spend and programme costs. Track seven-day discharge follow-up, 30-day readmissions, necessary referrals, patient experience and actual renewals separately. A drop in admissions alone cannot establish better care.</p></details>
+<a class="cta" href="mailto:ashrith@careahead.in?subject=CareAhead%20partnership%20enquiry">Discuss a pilot ↗</a>
 </section>
 <section id="faq" class="wrap block split"><div><div class="label">FAQs</div><h2>Good to know.</h2></div><div>
 <details><summary>Who can I enquire for?</summary><p>Reach out for yourself, a parent or another family member. Our first Kurnool pilot focuses on adults aged 50 and above. Contact us about other ages and local availability.</p></details>
@@ -57,7 +66,7 @@
 </div></section><section class="closing"><div class="seal" aria-hidden="true"><img src="mark.svg" alt=""></div><h2>Who’s on your mind?</h2><p>Tell us who you’re looking out for. We’ll talk through the next step together.</p><button data-open="contact" class="cta">Talk to our team ↗</button></section></main>
 <footer class="bottom"><div class="wrap"><a class="logo" href="#home">care<img src="mark.svg" alt="A">head</a>
 <a href="tel:+919676936826">+91 96769 36826</a><a href="mailto:ashrith@careahead.in">ashrith@careahead.in</a><button data-open="privacy">Privacy</button></div>
-<small class="wrap">© careAhead · Kurnool, Andhra Pradesh · Illustrative stock footage and AI-generated photos</small></footer>
+<small class="wrap">© careAhead · Kurnool, Andhra Pradesh · Illustrative AI-generated video and photos</small></footer>
 <dialog id="contact"><h3>Let’s talk</h3><p>Ask about care in your neighbourhood or a partnership. Please don’t send medical records or sensitive details.</p>
 <a class="cta" href="tel:+919676936826">Call +91 96769 36826</a>
 <a class="cta" href="https://wa.me/919676936826?text=Hello%20CareAhead%2C%20I%20would%20like%20to%20learn%20more%20about%20the%20Kurnool%20pilot.">Chat on WhatsApp ↗</a>

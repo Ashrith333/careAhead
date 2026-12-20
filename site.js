@@ -31,25 +31,60 @@ document.querySelectorAll('#people details').forEach((d,i)=>d.ontoggle=()=>{
  if(d.open){$('#portrait').src=photos[i][0]+'.webp';$('#portrait').alt=photos[i][1]}
 });
 
-let shown=0,anim;
-function estimate(){
- const n=+$('#stays').value,d=+$('#length').value;
- $('#count').value=n;$('#duration').value=d;
- $('#amount').textContent='₹'+(40000*n).toLocaleString('en-IN');
- const from=shown,start=performance.now();
- cancelAnimationFrame(anim);
- function tick(t){
-  const k=reduced?1:Math.min(1,(t-start)/540);
-  shown=from+(n*d-from)*(1-(1-k)**3);
-  $('#days').textContent=Math.round(shown);
-  $('#dial').style.setProperty('--fill',shown/2+'%');
-  if(k<1)anim=requestAnimationFrame(tick);
- }
- tick(start);
+const number=x=>Math.round(x).toLocaleString('en-IN');
+const money=x=>(x<0?'−':'')+'₹'+(Math.abs(x)>=1e7?(Math.abs(x)/1e7).toFixed(2)+' Cr':Math.abs(x)>=1e5?(Math.abs(x)/1e5).toFixed(2)+' lakh':number(Math.abs(x)));
+const cases=[[100000,120,3,85000,6,0],[100000,120,12,85000,6,3],[100000,120,20,85000,6,5]];
+const inputs=[
+ ['Covered members',10000,500000,10000,number],
+ ['Admissions per 1,000',30,300,5,number],
+ ['Relative drop in admissions',0,35,1,x=>x+'%'],
+ ['Average paid claim',20000,200000,5000,x=>'₹'+number(x)],
+ ['Annual programme cost',.5,30,.5,x=>'₹'+x+' Cr'],
+ ['Renewal uplift',-5,15,1,x=>x+' pp']
+];
+const range=inputs.map(([name,min,max,step],i)=>{
+ const row=document.createElement('label');
+ row.innerHTML='<span>'+name+'</span><output></output><input aria-label="'+name+'" type="range" min="'+min+'" max="'+max+'" step="'+step+'">';
+ $('#ranges').append(row);
+ const el=row.querySelector('input');
+ el.oninput=calculate;
+ return el;
+});
+const presets=[...document.querySelectorAll('#presets button')];
+function calculate(){
+ const vals=range.map((e,i)=>{
+  const v=+e.value,s=inputs[i][4](v);
+  e.previousElementSibling.value=s;e.setAttribute('aria-valuetext',s);return v
+ });
+ presets.forEach((p,i)=>p.setAttribute('aria-pressed',String(vals.every((v,j)=>cases[i][j]===v))));
+ const [n,rate,drop,claim,budget,renewal]=vals;
+ const before=n*rate/1000, avoided=before*drop/100,cost=budget*1e7,gross=avoided*claim,net=gross-cost,ratio=gross/cost;
+ const set=(id,x)=>$(id).textContent=x;
+ set('#net',money(net));set('#gross',money(gross));set('#cost',money(cost));
+ set('#multiple',ratio.toFixed(2)+'×');set('#roi',((ratio-1)*100).toFixed(1)+'% net ROI');
+ $('#net').style.color=net<0?'#ffad94':'#92eddf';
+ $('#dial').style.setProperty('--fill',100*gross/(gross+cost)+'%');
+ $('#saved').style.width=100*gross/Math.max(gross,cost)+'%';
+ $('#spend').style.width=100*cost/Math.max(gross,cost)+'%';
+ const stats=[['Admissions avoided',number(avoided)],['Hospital days avoided',number(avoided*5)],['Stays to break even',number(Math.ceil(cost/claim))],['Net per member / month',money(net/n/12)],['Admissions per 1,000',rate+' → '+(rate*(1-drop/100)).toFixed(1)],['Gross saving per member',money(gross/n)]];
+ $('#outcomes').innerHTML=stats.map(([s,v])=>'<div><b>'+v+'</b>'+s+'</div>').join('');
+ set('#renew','75% → '+(75+renewal)+'%');
+ set('#kept',number(Math.abs(n*renewal/100))+(renewal<0?' fewer':' additional')+' renewals');
 }
-$('#stays').oninput=$('#length').oninput=estimate;
-estimate();
-
+function applyCase(i){range.forEach((e,j)=>e.value=cases[i][j]);calculate()}
+presets.forEach((p,i)=>p.onclick=()=>applyCase(i));applyCase(1);
+const trends=[['Systolic BP · mmHg',121,125,123,132,131,138],['Fasting glucose · mg/dL',106,111,107,121,125,130],['Sleep · hours',7.5,7.1,7.3,6.8,6.2,5.9],['Walking · minutes / day',35,32,34,29,23,21]];
+function trend(i){
+ const [unit,...v]=trends[i];
+ $('#unit').textContent=unit;
+ const low=Math.min(...v),high=Math.max(...v);
+ const pts=v.map((y,k)=>[16+k*65,84-55*(y-low)/(high-low)]);
+ $('#line').setAttribute('d','M'+pts.join(' L'));
+ $('#area').setAttribute('d','M'+pts.join(' L')+'V96 H16Z');
+ $('#nodes').innerHTML=pts.map(([x,y],j)=>'<circle cx="'+x+'" cy="'+y+'" r="4" fill="'+(j===5?'#ff855d':'#8bf2df')+'"/><text x="'+x+'" y="'+(y-10)+'" text-anchor="middle" fill="white" font-size="12">'+v[j]+'</text>').join('');
+ if(!reduced)$('#line').animate([{strokeDasharray:'0 1'},{strokeDasharray:'1 1'}],{duration:850});
+}
+trend(0);
 const topics=[
  [258,314,31,31,$('#signal').textContent,$('#next').textContent],
  [234,436,48,21,'A pattern across lab reports','Your team compares blood sugar results over time. A doctor reviews any change alongside your medicines, meals and routine.'],
@@ -105,6 +140,18 @@ function draw(t){
   const size=highlight?3.6:1+2*r;
   ctx.fillRect(px+z*5*Math.sin(t/1300)+r*2,py+Math.sin(t/900+px*.01)*2,size,size);
  }
+ ctx.globalAlpha=1;
+ const sweep=55+(t%4500)/4500*970;
+ const scan=ctx.createLinearGradient(0,sweep-110,0,sweep);
+ scan.addColorStop(0,'#77efe500');scan.addColorStop(1,'#77efe53b');
+ ctx.fillStyle=scan;ctx.fillRect(55,sweep-110,370,110);
+ ctx.fillStyle='#77efe599';ctx.fillRect(55,sweep,370,1.6);
+ for(let j=0;j<3;j++){
+   const phase=(t/2300+j/3)%1;
+   ctx.strokeStyle='rgba(255,154,102,'+(1-phase)+')';ctx.lineWidth=2;
+   ctx.beginPath();ctx.arc(x,y,21+67*phase,0,2*Math.PI);ctx.stroke();
+ }
+ ctx.fillStyle='#fff3dc';ctx.beginPath();ctx.arc(x,y,7+pulse*2,0,2*Math.PI);ctx.fill();
  ctx.restore();
 }
 let last=-100;
@@ -114,7 +161,7 @@ new IntersectionObserver(([entry])=>{visible=entry.isIntersecting;refresh()}).ob
 $('#motion').onclick=()=>{playing=!playing;refresh()};
 const buttons=[...document.querySelectorAll('.topics button')];
 buttons.forEach((btn,i)=>btn.onclick=()=>{
- selected=i;buttons.forEach((b,j)=>b.setAttribute('aria-pressed',String(i===j)));
+ selected=i;trend(i);buttons.forEach((b,j)=>b.setAttribute('aria-pressed',String(i===j)));
  $('#signal').textContent=topics[i][4];$('#next').textContent=topics[i][5];
  $('#tag').textContent=btn.textContent;$('#tag').style.top=(topics[i][1]/11)+'%';refresh();
 });
