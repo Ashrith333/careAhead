@@ -3,9 +3,9 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>careAhead — Preventive care at home</title>
 <meta name="description" content="Home visits, doctor consultations and regular follow-ups for your family.">
-<link rel="icon" href="mark.svg?v=circle32"><link rel="stylesheet" href="style.css?v=three8">
+<link rel="icon" href="mark.svg?v=circle32"><link rel="stylesheet" href="style.css?v=reach9">
 <meta name="theme-color" content="#002855">
-<script defer src="anatomy.js?v=circle32"></script><script defer src="site.js?v=impact6"></script></head>
+<script defer src="anatomy.js?v=circle32"></script><script defer src="site.js?v=reach9"></script></head>
 <body id="home">
 <header><a class="logo" href="#home" aria-label="CareAhead home"><img class="brand" src="wordmark.svg?v=circle32" alt="CareAhead"></a>
 <nav id="links"><a href="#people">For individuals</a><a href="#partners">For insurers</a><a href="#tech">Technology</a><a href="#faq">FAQs</a><button data-open="staff">Staff login</button></nav>
@@ -50,28 +50,31 @@
 <section id="partners" class="wrap">
 <small>For Indian health insurers &amp; employers</small>
 <h2>What could earlier care save?</h2>
-<p>What could families and insurers save if earlier care prevented one in five potentially avoidable hospital stays?</p>
+<p>Start with a sample of 10,000 patients. See how three-year savings could grow as more people receive care at home.</p>
+<div class="reach">
+<div class="sizeOptions" role="group" aria-label="Total patients in the sample"><button data-size="10000">10,000</button><button data-size="25000">25,000</button><button data-size="50000">50,000</button><button data-size="100000">1 lakh</button></div>
+<div class="distribution"><label for="coverage"><b id="assigned"></b> with careAhead</label><span><b id="remaining"></b> usual care only</span></div>
+<input type="range" id="coverage" min="0" max="100" step="1" value="100" aria-label="Share of patients attributed to careAhead">
+<div class="scenarioOptions" role="group" aria-label="Illustrative risk and prevention assumptions"><button aria-pressed="false">Base target · 20%</button><button aria-pressed="true">High-risk target · 30%</button></div>
+<p id="riskBasis"></p>
+</div>
 <div class="impact">
-<div class="impactTop"><div><small>3-year illustration · Stretch target</small><strong>₹4.22 crore</strong><span>Potential gross treatment costs avoided*</span></div>
-<div class="impactRate"><strong>20%</strong><span>fewer potentially avoidable stays</span></div></div>
+<div class="impactTop"><div aria-live="polite"><small>3-year illustration · Stretch target</small><strong id="savings"></strong><span>Potential gross treatment costs avoided*</span></div>
+<div class="impactRate"><strong id="effective"></strong><span>fewer potentially avoidable stays across the sample</span></div></div>
 <div class="tenYear">
-<div><span>Current care</span><b>3,000 stays</b><i></i>Over three years</div>
-<div><span>With careAhead</span><b>2,400 stays</b><i></i>Illustrative target</div>
-<div><span>Potential difference</span><b>600</b>hospital stays avoided</div>
+<div><span>Without careAhead</span><b id="baseCount"></b><i></i>All patients in usual care</div>
+<div><span>With careAhead</span><b id="newCount"></b><i id="newBar"></i><span id="reachLabel"></span></div>
+<div><span>Potential difference</span><b id="prevented"></b>hospital stays avoided</div>
 </div>
 <div class="milestones"><span>Cumulative gross savings</span>
-<div>1 year<b>₹1.41 Cr</b></div><div>2 years<b>₹2.81 Cr</b></div><div class="sweet">3 years<b>₹4.22 Cr</b></div><div>5 years<b>₹7.03 Cr</b></div></div>
+<div>1 year<b></b></div><div>2 years<b></b></div><div class="sweet">3 years<b></b></div><div>5 years<b></b></div></div>
 </div>
-<p class="note">*Illustrative case mix for 1,000 potentially avoidable stays a year. Gross treatment costs use example rates before programme expenses. Family savings depend on coverage.</p>
+<p class="note">*Hypothetical targets before programme costs. Both groups use the same baseline risk. Family savings depend on coverage.</p>
+<div class="scaling"><h3>How savings scale</h3><p>Three-year gross savings if all patients are assigned</p><div id="growth"></div>
+<p id="overhead"></p></div>
 <details class="mix"><summary>Inside the three-year estimate</summary>
-<p>These hypothetical counts assume earlier care prevents complications before hospital treatment becomes necessary. Patients should always receive medically necessary care.</p>
-<dl>
-<div><dt>Other inpatient stays<span>570 × ₹59,000</span></dt><dd>₹3.363 Cr</dd></div>
-<div><dt>Heart bypass packages<span>24 × ₹1.80 lakh</span></dt><dd>₹43.20 lakh</dd></div>
-<div><dt>Severe cardiac episodes<span>3 × ₹5 lakh</span></dt><dd>₹15 lakh</dd></div>
-<div><dt>Related-donor kidney transplant packages<span>3 × ₹3.74 lakh</span></dt><dd>₹11.22 lakh</dd></div>
-<div><dt>Shorter ICU stays in separate admissions<span>300 days × ₹5,400</span></dt><dd>₹16.20 lakh</dd></div>
-</dl>
+<p>These are expected volumes, so some counts are fractional. The model assumes earlier care prevents complications before hospital treatment becomes necessary. Patients should always receive medically necessary care.</p>
+<dl id="caseMix"></dl>
 <p class="note">Cost proxies from <a href="https://www.pazcare.com/research/employee-health-matters/physical-health">parent claim settlements</a>, <a href="https://dtl.gov.in/WriteReadData/userfiles/file/CGHS%20rate%20list%202025_merged.pdf">CGHS 2025 tariffs</a> and <a href="https://www.business-standard.com/amp/finance/personal-finance/health-insurance-for-cardiac-patients-specialised-plans-help-check-terms-126041301273_1.html">severe cardiac cases</a>. Each episode is counted once.</p></details>
 <div class="evidence"><small>India · Published research</small>
 <h3>What did an Indian insurer observe?</h3>

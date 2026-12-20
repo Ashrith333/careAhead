@@ -475,3 +475,29 @@ html:has(#topicSheet[open]){overflow:hidden}
 .mix dd{margin:0;white-space:nowrap;color:#006749;font-weight:700}
 @media(max-width:740px){.mix summary{font-size:17px}.mix dl{font-size:15px}.milestones .sweet{padding:8px}}
 #partners .mix summary:hover{color:#006749}
+.reach,.scaling{padding:clamp(16px,3vw,36px);background:white;border-radius:26px;margin-top:24px}
+.sizeOptions,.scenarioOptions{display:flex;gap:6px;background:#eef3f1;border-radius:26px;padding:4px}
+#partners .reach button{flex:1;border-radius:24px;font-weight:600;font-size:16px;min-height:44px}
+#partners .reach button[aria-pressed=true]{background:#00684d;color:#fff}
+.distribution{display:flex;justify-content:space-between;gap:14px;margin:22px 0 0;font-size:16px}
+.distribution label{color:#006749}
+.distribution span{text-align:right}
+.distribution b{display:block;font-size:28px;letter-spacing:-.04em;line-height:1.2}
+#coverage{display:block;width:100%;margin:0 0 14px;height:46px;accent-color:#007853;cursor:pointer}
+#partners #riskBasis,#partners .scaling p{font-size:15px;margin:12px 0 0;color:#41596c;line-height:1.4}
+#partners .impact{margin-top:14px}
+#partners #savings{font-size:clamp(42px,6vw,82px)}
+#partners .scaling h3{font-size:clamp(24px,3vw,36px);margin:0;letter-spacing:-.04em}
+#growth{margin:18px 0}
+#growth>div{display:grid;grid-template-columns:80px 1fr 110px;align-items:center;gap:12px;margin:10px 0;font-size:16px}
+#growth i,#growth em{display:block;background:#edf3ef;border-radius:10px;height:12px}
+#growth em{background:#00855d;transition:width .25s}
+#growth b{text-align:right;color:#006849}
+@media(max-width:740px){
+#partners .reach button{font-size:clamp(12px,3.3vw,15px);padding:4px 1px}
+.distribution{font-size:14px}.distribution b{font-size:23px}
+#growth>div{grid-template-columns:57px 1fr 84px;gap:6px;font-size:13px}
+#partners .tenYear b{font-size:clamp(16px,4.7vw,28px)}
+#partners .milestones b{font-size:clamp(15px,4.6vw,22px)}
+#partners #savings{font-size:clamp(36px,10vw,56px)}
+}

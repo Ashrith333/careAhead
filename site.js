@@ -231,3 +231,46 @@ function selectTest(i){
 }
 $('#advance').onclick=()=>choose((group*8+selected+1)%allTopics.length);
 choose(0);
+
+// Expected events per 10,000 attributed lives over three years in the base case.
+(()=>{
+ const mix=[
+  ['Other inpatient stays',570,59000],
+  ['Heart bypass packages',24,180000],
+  ['Severe cardiac episodes',3,500000],
+  ['Related-donor kidney transplant packages',3,374000],
+  ['Separate ICU days avoided in other admissions',300,5400]
+ ];
+ const baseGross=mix.reduce((sum,[,count,price])=>sum+count*price,0);
+ const fmt=x=>x.toLocaleString('en-IN',{maximumFractionDigits:3});
+ const money=x=>x>=1e7?'₹'+(x/1e7).toFixed(2)+' Cr':x>=1e5?'₹'+(x/1e5).toFixed(2)+' lakh':'₹'+fmt(Math.round(x));
+ const sizes=[...document.querySelectorAll('[data-size]')], scenarios=[...document.querySelectorAll('.scenarioOptions button')];
+ const range=$('#coverage'),set=(id,value)=>$('#'+id).textContent=value;
+ let total=10000, high=true;
+ function update(){
+  const share=+range.value/100,enrolled=Math.round(total*share);
+  const rate=high?150:100, target=high?30:20;
+  const baseline=total*3*rate/1000, avoided=baseline*share*target/100;
+  const factor=avoided/600, saving=baseGross*factor;
+  sizes.forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.size===total)));
+  scenarios.forEach((b,i)=>b.setAttribute('aria-pressed',String(i===Number(high))));
+  set('assigned',fmt(enrolled));set('remaining',fmt(total-enrolled));
+  range.setAttribute('aria-valuetext',fmt(enrolled)+' of '+fmt(total)+' patients, '+range.value+'%');
+  set('riskBasis','Assumes '+rate+' potentially avoidable stays per 1,000 patients annually. The target is '+target+'% fewer among patients assigned to careAhead.');
+  set('savings',money(saving));set('effective',fmt(share*target)+'%');
+  set('baseCount',fmt(baseline)+' stays');set('newCount',fmt(Math.round(baseline-avoided))+' stays');
+  set('reachLabel',fmt(enrolled)+' of '+fmt(total)+' assigned');
+  $('#newBar').style.width=(100-share*target)+'%';
+  set('prevented',fmt(Math.round(avoided)));
+  document.querySelectorAll('.milestones b').forEach((b,i)=>b.textContent=money(saving*[1,2,3,5][i]/3));
+  $('#growth').innerHTML=sizes.map(b=>{
+   const n=+b.dataset.size;
+   return '<div><span>'+fmt(n)+'</span><i><em style="width:'+n/1000+'%"></em></i><b>'+money(baseGross*n/10000*rate/100*target/20)+'</b></div>';
+  }).join('');
+  set('overhead','At 1 lakh patients, the same fixed setup budget costs 90% less per patient than at 10,000. Staffing and visit costs still grow with enrolment.');
+  $('#caseMix').innerHTML=mix.map(([title,count,price])=>'<div><dt>'+title+'<span>'+fmt(count*factor)+' × ₹'+fmt(price)+'</span></dt><dd>'+money(price*count*factor)+'</dd></div>').join('');
+ }
+ sizes.forEach(b=>b.onclick=()=>{total=+b.dataset.size;update()});
+ scenarios.forEach((b,i)=>b.onclick=()=>{high=!!i;update()});
+ range.oninput=update;update();
+})();
