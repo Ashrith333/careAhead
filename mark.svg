@@ -1,5 +1,13 @@
-<svg viewBox="20 14 80 94" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="CareAhead"><defs>
-  <linearGradient id="aNavy" x1="30" y1="25" x2="90" y2="97" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#002855"/><stop offset="1" stop-color="#78A5B9"/></linearGradient>
-  <linearGradient id="aLight" x1="30" y1="25" x2="90" y2="97" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#A9C6D4"/></linearGradient>
-</defs><path d="M30,97 L60,25 L90,97" fill="none" stroke="url(#aNavy)" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"/>
-    <path d="M40,72 L55,72 L57.2,75 L60,63 L62.8,76 L65,72 L80,72" fill="none" stroke="#F06437" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><style>@media(prefers-reduced-motion:reduce){circle{display:none}}</style><circle r="3" fill="#ffbf94"><animateMotion dur="2.8s" repeatCount="indefinite" path="M40 72H55L57.2 75 60 63 62.8 76 65 72H80"/></circle></svg>
+<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" aria-label="CareAhead">
+<style>
+@keyframes sweep{0%,12%{stroke-dashoffset:.33}75%,100%{stroke-dashoffset:-1}}
+@keyframes beat{0%,30%,55%,100%{transform:scaleY(1)}38%{transform:scaleY(1.24)}45%{transform:scaleY(.92)}}
+g{transform-origin:50px 65px;animation:beat 1.85s ease-in-out infinite}
+#spark{stroke-dasharray:.19 1;animation:sweep 1.85s linear infinite}
+@media(prefers-reduced-motion:reduce){g{animation:none}#spark{display:none}}
+</style>
+<path d="M4 94 42 6Q44 2 50 2Q56 2 58 6L96 94H76L50 30 24 94Z" fill="#002855"/>
+<g stroke-linecap="round" stroke-linejoin="round" fill="none">
+<path id="ecg" pathLength="1" d="M5 65H32L38 57 44 72 51 45 58 79 65 60 70 65H95" stroke="#f06437" stroke-width="7"/>
+<path pathLength="1" d="M5 65H32L38 57 44 72 51 45 58 79 65 60 70 65H95" stroke="#ffd097" stroke-width="4" id="spark"/>
+</g></svg>

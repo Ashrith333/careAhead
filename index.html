@@ -1,40 +1,40 @@
 <!doctype html>
 <html lang="en-IN"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>careAhead — Preventive care at home in Kurnool</title>
-<meta name="description" content="Explore the careAhead Kurnool pilot. Home visits, doctor consultations and regular follow-ups for your family.">
+<title>careAhead — Preventive care at home</title>
+<meta name="description" content="Home visits, doctor consultations and regular follow-ups for your family.">
 <link rel="icon" href="mark.svg"><link rel="stylesheet" href="style.css">
 <meta name="theme-color" content="#002855">
-<script defer src="site.js"></script></head>
+<script defer src="anatomy.js"></script><script defer src="site.js"></script></head>
 <body id="home">
-<header><a class="logo" href="#home" aria-label="CareAhead home">care<img src="mark.svg" alt="A">head</a>
+<header><a class="logo" href="#home" aria-label="CareAhead home">care<img width="40" height="40" src="mark.svg" alt="A">head</a>
 <nav id="links"><a href="#people">For individuals</a><a href="#partners">For insurers</a><a href="#tech">Technology</a><a href="#faq">FAQs</a><button data-open="staff">Staff login</button></nav>
-<button class="cta" data-open="contact">Get in touch ↗</button>
-<button id="menu" aria-expanded="false" aria-controls="links">Menu ☰</button></header>
+<button class="cta" data-open="contact">Get in touch</button>
+<button id="menu" aria-expanded="false" aria-controls="links">Menu</button></header>
 <main>
 <section class="hero">
 <video muted loop playsinline preload="metadata" poster="poster.webp" src="care.mp4" aria-hidden="true"></video>
-<div class="copy"><h1>More good days<br>at home<span>.</span></h1>
-<p>One care team for home visits, doctor consultations and the follow-ups that keep your family connected.</p>
-<button class="cta" data-open="contact">Talk to our team ↗</button></div>
-<div class="base"><span><i></i> Kurnool, Andhra Pradesh</span><a href="#people">Explore care ↓</a><button id="play" aria-label="Play video">▶</button></div>
+<div class="copy"><h1>Your care team,<br>at home<span>.</span></h1>
+<p>Home visits, doctor consultations and a team that follows up, so you know what to do next.</p>
+<div class="choices"><button class="cta" data-open="contact">Talk to our team</button><a href="#people">Explore care</a></div></div>
+<div class="base"><button id="play" aria-label="Play video"></button></div>
 </section>
 <section id="people" class="wrap split">
 <div><small>For individuals &amp; families</small>
 <h2>Care that fits<br>your everyday life.</h2>
-<p>Whether it’s for you or a parent living miles away, start with what’s on your mind.</p>
+<p>For yourself or a parent living miles away, start with what matters most to you.</p>
 <details name="services" open><summary>Health checks at home</summary><p>Meet your care team at home. Talk through your routine, your medicines and what has changed. Together, decide what to track with your doctor.</p></details>
 <details name="services"><summary>Ongoing medical care</summary><p>Understand your reports, review blood pressure or diabetes with a doctor and leave each conversation knowing what comes next.</p></details>
 <details name="services"><summary>Coming home from hospital</summary><p>Go through discharge instructions, check for changes to medicines and arrange a follow-up with your doctor.</p></details>
 <details name="services"><summary>Keeping family in the loop</summary><p>You choose who gets updates. With your permission, we share a visit summary and upcoming appointments with a loved one.</p></details>
-</div>
+<button class="availability" data-open="contact">Check availability in your area</button></div>
 <img id="portrait" src="visit.webp" alt="A care team member visiting an older woman">
 </section>
 <section id="tech"><div class="wrap split">
-<div class="visual"><canvas width="960" height="1100" aria-label="Illustrative human figure highlighting the selected health topic"></canvas><span id="tag">Heart health</span><button id="motion">Pause animation</button></div>
+<div class="visual"><canvas width="960" height="1100" aria-label="Illustrative human figure highlighting the selected health topic"></canvas><span id="tag">Heart health</span><div class="scope"><canvas id="cells" width="320" height="320" aria-label="Illustration of blood cells flowing through a vessel"></canvas><span>Blood flow</span></div><button id="motion">Pause animation</button></div>
 <div><small>Inside careAhead · Interactive concept</small><h2>See the change.<br>Know what’s next.</h2>
-<p>Explore how AI could bring months of observations together for your doctor. Select a topic to see a sample review.</p>
-<div class="topics"><button aria-pressed="true">Heart health</button><button aria-pressed="false">Blood sugar</button><button aria-pressed="false">Sleep</button><button aria-pressed="false">Mobility</button></div>
+<p>Choose a health signal to see how AI could highlight changes for your doctor to review.</p>
+<div class="topics"><button aria-pressed="true">Heart health</button><button aria-pressed="false">Blood sugar</button><button aria-pressed="false">Sleep</button><button aria-pressed="false">Mobility</button><button aria-pressed="false">Breathing</button></div>
 <div class="trace"><div><b id="unit"></b><span>Simulated · 6 weeks</span></div>
 <svg viewBox="0 0 360 98" role="img" aria-label="Sample trend from week one to week six"><defs><linearGradient id="wash" x2="0" y2="1"><stop stop-color="#77e7e5" stop-opacity=".28"/><stop offset="1" stop-color="#77e7e5" stop-opacity=".01"/></linearGradient></defs>
 <path d="M6 20H354 M6 50H354 M6 80H354" stroke="#ffffff22"/><path id="area" fill="url(#wash)"/><path id="line" pathLength="1" stroke="#84e6ef" fill="none" stroke-width="2.5"/><g id="nodes"></g></svg></div>
@@ -43,34 +43,45 @@
 <section id="partners" class="wrap">
 <small>For insurers &amp; employers</small>
 <h2>More time at home.<br>Fewer avoidable stays.</h2>
-<p>What would earlier follow-up mean for your members? Model one year of care, then test the assumptions with us in Kurnool.</p>
-<div class="bench"><b>Hypothetical scenarios · No measured outcomes</b><div id="presets"><button>Downside</button><button aria-pressed="true">Base case</button><button>Upside</button></div></div>
+<p>Compare your current approach with a careAhead programme. Explore what early support could mean for admissions, claims and renewals over time.</p>
+<div class="bench"><b>With careAhead</b><div id="presets" role="group" aria-label="Model period"><button>First 90 days</button><button aria-pressed="true">Year 1</button><button>Year 3</button></div></div>
+<p class="note" id="horizon"></p>
+<div id="contrast" aria-label="Current care compared with careAhead"></div>
 <div class="panel">
-<div class="levers"><h3>Test your portfolio</h3><div id="ranges"></div></div>
-<div class="results"><div class="mainmetric"><div><span>Net claims savings</span><strong id="net"></strong><span id="roi"></span></div><div id="dial"><b id="multiple"></b>gross return</div></div>
+<div class="levers"><h3>Your assumptions</h3><div id="ranges"></div></div>
+<div class="results"><div class="mainmetric"><div><span>Net savings after programme cost</span><strong id="net"></strong><span id="roi"></span></div><div id="dial"><b id="multiple"></b>gross return</div></div>
 <div class="barlabel">Claims avoided <b id="gross"></b></div><div class="bar"><div id="saved"></div></div>
 <div class="barlabel">Programme cost <b id="cost"></b></div><div class="bar"><div id="spend"></div></div>
 <div class="kpis" id="outcomes"></div>
 <div class="retention"><b>Member retention</b><div id="renew"></div><div id="kept"></div><span>Renewals are modelled separately and excluded from savings.</span></div></div></div>
-<details><summary>How the estimates work</summary><p>Each member is assumed covered for one year. Expected admissions equal members × admissions per 1,000 ÷ 1,000. The assumed relative reduction gives avoided admissions. Multiply by average paid claim for gross savings, or by five assumed days per stay for hospital days avoided.</p>
-<p>Net savings subtract total programme cost. Gross return divides avoided claims by programme cost. ROI divides net savings by programme cost. Break-even is the minimum whole number of avoided stays needed to cover cost. The renewal estimate assumes one renewal opportunity per member and adds the selected percentage points to an illustrative 75% baseline. No CareAhead fees are quoted.</p></details>
+<details><summary>How the estimates work</summary><p>All scenarios are hypothetical. The first 90 days use 90/365 of annual admissions and costs. Years 1 and 3 each show one year, with no cumulative savings or inflation. The early, first-year and third-year examples assume a 3%, 12% and 20% relative drop in admissions respectively. You can adjust each assumption. Expected admissions equal members × admissions per 1,000 ÷ 1,000. The assumed relative reduction gives avoided admissions. Multiply by average paid claim for gross savings, or by five assumed days per stay for hospital days avoided.</p>
+<p>Net savings subtract total programme cost. Gross return divides avoided claims by programme cost. ROI divides net savings by programme cost. Break-even is the minimum whole number of avoided stays needed to cover cost. Year 1 assumes a 3 percentage point uplift and Year 3 assumes 5. The 90-day view excludes renewals. The annual renewal estimate assumes one renewal opportunity per member and adds the selected percentage points to an illustrative 75% baseline. No CareAhead fees are quoted.</p></details>
 <details><summary>How a pilot would validate the model</summary><p>Compare paid claims per member-month with a similar group, allowing for baseline risk, benefit differences and late claims. Include changes in outpatient spend and programme costs. Track seven-day discharge follow-up, 30-day readmissions, necessary referrals, patient experience and actual renewals separately. A drop in admissions alone cannot establish better care.</p></details>
-<a class="cta" href="mailto:ashrith@careahead.in?subject=CareAhead%20partnership%20enquiry">Discuss a pilot ↗</a>
+<button class="cta" data-open="contact" data-purpose="Partnership">Discuss a pilot</button>
 </section>
 <section id="faq" class="wrap block split"><div><div class="label">FAQs</div><h2>Good to know.</h2></div><div>
-<details><summary>Who can I enquire for?</summary><p>Reach out for yourself, a parent or another family member. Our first Kurnool pilot focuses on adults aged 50 and above. Contact us about other ages and local availability.</p></details>
+<details><summary>Who can I enquire for?</summary><p>Reach out for yourself, a parent or another family member. Tell our team your city or PIN code so we can check which services are available near you.</p></details>
 <details><summary>Can I keep my current doctor?</summary><p>Yes. You can bring your existing care plan to the first visit and share the visit summary with your own doctor.</p></details>
 <details><summary>What about tests and insurance?</summary><p>A doctor can advise which tests are appropriate. Contact us to confirm what is included for you. CareAhead is a care service. Insurance coverage depends on your policy and insurer.</p></details>
 <details><summary>Can I use this in an emergency?</summary><p>No. For an emergency, contact local emergency services immediately. Do not wait for a reply from CareAhead.</p></details>
-<details><summary>How do I get started?</summary><p>Tell us your neighbourhood and a good time to speak. Please leave medical information out of your enquiry.</p><button class="cta" data-open="contact">Contact us ↗</button></details>
-</div></section><section class="closing"><div class="seal" aria-hidden="true"><img src="mark.svg" alt=""></div><h2>Who’s on your mind?</h2><p>Tell us who you’re looking out for. We’ll talk through the next step together.</p><button data-open="contact" class="cta">Talk to our team ↗</button></section></main>
-<footer class="bottom"><div class="wrap"><a class="logo" href="#home">care<img src="mark.svg" alt="A">head</a>
-<a href="tel:+919676936826">+91 96769 36826</a><a href="mailto:ashrith@careahead.in">ashrith@careahead.in</a><button data-open="privacy">Privacy</button></div>
-<small class="wrap">© careAhead · Kurnool, Andhra Pradesh · Illustrative AI-generated video and photos</small></footer>
-<dialog id="contact"><h3>Let’s talk</h3><p>Ask about care in your neighbourhood or a partnership. Please don’t send medical records or sensitive details.</p>
-<a class="cta" href="tel:+919676936826">Call +91 96769 36826</a>
-<a class="cta" href="https://wa.me/919676936826?text=Hello%20CareAhead%2C%20I%20would%20like%20to%20learn%20more%20about%20the%20Kurnool%20pilot.">Chat on WhatsApp ↗</a>
-<a href="mailto:ashrith@careahead.in">ashrith@careahead.in</a></dialog>
+<details><summary>How do I get started?</summary><p>Tell us your neighbourhood and a good time to speak. Please leave medical information out of your enquiry.</p><button class="cta" data-open="contact">Contact us</button></details>
+</div></section><section class="closing"><div class="seal" aria-hidden="true"><img src="mark.svg" alt=""></div><h2>Who’s on your mind?</h2><p>Tell us who you’re looking out for. We’ll talk through the next step together.</p><button data-open="contact" class="cta">Talk to our team</button></section></main>
+<footer class="bottom"><div class="wrap"><a class="logo" href="#home">care<img width="40" height="40" src="mark.svg" alt="A">head</a>
+<a href="tel:+919676936826">+91 96769 36826</a><a href="mailto:contact@careahead.in">contact@careahead.in</a><button data-open="privacy">Privacy</button></div>
+<small class="wrap">© careAhead · Illustrative AI-generated video and photos</small></footer>
+<dialog id="contact" aria-labelledby="enquiryTitle">
+<h3 id="enquiryTitle">How can we help?</h3>
+<p>We’ll check availability with our team. Please leave out medical details and ID numbers.</p>
+<form id="enquiry">
+<label>Enquiry about<select id="reason"><option>Care for myself</option><option>Care for a loved one</option><option>Partnership</option><option>Other</option></select></label>
+<label>Name<input id="sender" maxlength="70" required autocomplete="name" placeholder="Your name"></label>
+<label>City or PIN code<input id="city" maxlength="65" placeholder="Where do you need care?"></label>
+<label>Message<textarea id="message" rows="2" maxlength="400" placeholder="What would you like to know?"></textarea></label>
+<button class="cta" type="submit">Open email draft</button>
+<button id="copy" type="button">Copy enquiry</button>
+<div id="feedback" role="status"></div><textarea hidden readonly id="manual" aria-label="Enquiry to copy"></textarea></form>
+<div class="direct"><a href="mailto:contact@careahead.in">contact@careahead.in</a><a href="tel:+919676936826">Call us</a><a href="https://wa.me/919676936826?text=Hi%20CareAhead%2C%20please%20check%20availability%20in%20my%20area.">WhatsApp</a></div>
+</dialog>
 <dialog id="staff"><h3>Staff login</h3><p>The nurse and admin portal is coming soon. Sign-in is currently unavailable.</p></dialog>
-<dialog id="privacy"><h3>Enquiry privacy</h3><p>This site has no patient forms or analytics scripts. The hosting provider may log requests. Calls, email and WhatsApp use external services. Share only the contact details needed for a reply. For questions or a deletion request, email <a href="mailto:ashrith@careahead.in">ashrith@careahead.in</a>.</p></dialog>
+<dialog id="privacy"><h3>Enquiry privacy</h3><p>The enquiry form prepares a draft on your device. You choose whether to send it through your email app. This site does not store your form entries. The hosting provider may log requests. Calls, email and WhatsApp use external services. Share only the contact details needed for a reply. For questions or a deletion request, email <a href="mailto:contact@careahead.in">contact@careahead.in</a>.</p></dialog>
 </body></html>

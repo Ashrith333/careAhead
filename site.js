@@ -3,7 +3,7 @@ const menu = $('#menu'), links = $('#links');
 function toggleMenu(open) {
   links.classList.toggle('open',open);
   menu.setAttribute('aria-expanded',String(open));
-  menu.textContent = open ? 'Close ×' : 'Menu ☰';
+  menu.textContent = open ? 'Close' : 'Menu';
 }
 menu.onclick = () => toggleMenu(!links.classList.contains('open'));
 links.onclick = () => toggleMenu(false);
@@ -13,18 +13,44 @@ document.querySelectorAll('dialog').forEach(d=>{
   close.className='close'; close.textContent='×'; close.setAttribute('aria-label','Close');
   close.onclick=()=>d.close(); d.prepend(close);
 });
-document.querySelectorAll('[data-open]').forEach(b=>b.onclick=()=>$('#'+b.dataset.open).showModal());
+document.querySelectorAll('[data-open]').forEach(b=>b.onclick=()=>{
+ if(b.dataset.open==='contact'){
+  if(b.dataset.purpose)$('#reason').value=b.dataset.purpose;
+  else if($('#reason').value==='Partnership')$('#reason').selectedIndex=0;
+  $('#feedback').textContent='';$('#manual').hidden=true;
+ }
+ $('#'+b.dataset.open).showModal();
+});
+const mail='contact@careahead.in';
+function draft(){
+ const reason=$('#reason').value;
+ const city=$('#city').value.trim();
+ return {subject:'careAhead enquiry — '+reason,body:['Hello careAhead,','',reason,city?'Location: '+city:'',$('#message').value.trim(),'','Thank you,',$('#sender').value.trim()].join('\n')};
+}
+$('#enquiry').onsubmit=e=>{
+ e.preventDefault();
+ const {subject,body}=draft();
+ $('#feedback').textContent='Send the draft in your email app. If it does not open, copy your enquiry and email us directly.';
+ window.location.href='mailto:'+mail+'?subject='+encodeURIComponent(subject)+'&body='+encodeURIComponent(body);
+};
+$('#copy').onclick=async()=>{
+ const {subject,body}=draft();
+ const txt=subject+'\n\n'+body;
+ try{await navigator.clipboard.writeText(txt);$('#feedback').textContent='Copied. Paste into an email to '+mail+'.';}
+ catch{const t=$('#manual');t.hidden=false;t.value=txt;t.select();$('#feedback').textContent='Select and copy the text below.'}
+};
+$('#enquiry').oninput=()=>{$('#manual').hidden=true;$('#feedback').textContent=''};
 const reduced=matchMedia('(prefers-reduced-motion:reduce)').matches;
 const video=$('video'),play=$('#play');
 function videoState(){
- play.textContent=video.paused?'▶':'Ⅱ';
+ play.classList.toggle('paused',video.paused);video.style.animationPlayState=video.paused?'paused':'running';
  play.setAttribute('aria-label',video.paused?'Play video':'Pause video');
 }
 video.addEventListener('play',videoState);
 video.addEventListener('pause',videoState);
 const start=()=>video.play().catch(videoState);
 play.onclick=()=>video.paused?start():video.pause();
-if(!reduced)start();
+videoState();if(!reduced)start();
 
 const photos=[['visit','A home visit'],['check','A blood pressure check'],['visit','A conversation at home'],['family','Family keeping in touch']];
 document.querySelectorAll('#people details').forEach((d,i)=>d.ontoggle=()=>{
@@ -33,10 +59,12 @@ document.querySelectorAll('#people details').forEach((d,i)=>d.ontoggle=()=>{
 
 const number=x=>Math.round(x).toLocaleString('en-IN');
 const money=x=>(x<0?'−':'')+'₹'+(Math.abs(x)>=1e7?(Math.abs(x)/1e7).toFixed(2)+' Cr':Math.abs(x)>=1e5?(Math.abs(x)/1e5).toFixed(2)+' lakh':number(Math.abs(x)));
-const cases=[[100000,120,3,85000,6,0],[100000,120,12,85000,6,3],[100000,120,20,85000,6,5]];
+let period=1;
+const effects=[[3,0],[12,3],[20,5]];
+const defaults=[100000,120,12,85000,6,3];
 const inputs=[
  ['Covered members',10000,500000,10000,number],
- ['Admissions per 1,000',30,300,5,number],
+ ['Annual admissions per 1,000',30,300,5,number],
  ['Relative drop in admissions',0,35,1,x=>x+'%'],
  ['Average paid claim',20000,200000,5000,x=>'₹'+number(x)],
  ['Annual programme cost',.5,30,.5,x=>'₹'+x+' Cr'],
@@ -52,13 +80,14 @@ const range=inputs.map(([name,min,max,step],i)=>{
 });
 const presets=[...document.querySelectorAll('#presets button')];
 function calculate(){
+ const fraction=period===0?90/365:1;
  const vals=range.map((e,i)=>{
   const v=+e.value,s=inputs[i][4](v);
   e.previousElementSibling.value=s;e.setAttribute('aria-valuetext',s);return v
  });
- presets.forEach((p,i)=>p.setAttribute('aria-pressed',String(vals.every((v,j)=>cases[i][j]===v))));
+ presets.forEach((p,i)=>p.setAttribute('aria-pressed',String(i===period)));
  const [n,rate,drop,claim,budget,renewal]=vals;
- const before=n*rate/1000, avoided=before*drop/100,cost=budget*1e7,gross=avoided*claim,net=gross-cost,ratio=gross/cost;
+ const before=n*rate/1000*fraction, avoided=before*drop/100,cost=budget*1e7*fraction,gross=avoided*claim,net=gross-cost,ratio=gross/cost;
  const set=(id,x)=>$(id).textContent=x;
  set('#net',money(net));set('#gross',money(gross));set('#cost',money(cost));
  set('#multiple',ratio.toFixed(2)+'×');set('#roi',((ratio-1)*100).toFixed(1)+'% net ROI');
@@ -66,14 +95,23 @@ function calculate(){
  $('#dial').style.setProperty('--fill',100*gross/(gross+cost)+'%');
  $('#saved').style.width=100*gross/Math.max(gross,cost)+'%';
  $('#spend').style.width=100*cost/Math.max(gross,cost)+'%';
- const stats=[['Admissions avoided',number(avoided)],['Hospital days avoided',number(avoided*5)],['Stays to break even',number(Math.ceil(cost/claim))],['Net per member / month',money(net/n/12)],['Admissions per 1,000',rate+' → '+(rate*(1-drop/100)).toFixed(1)],['Gross saving per member',money(gross/n)]];
+ const stats=[['Admissions avoided',number(avoided)],['Hospital days avoided',number(avoided*5)],['Stays to break even',number(Math.ceil(cost/claim))],['Net per member / month',money(net/n/12/fraction)],['Annual admissions per 1,000',rate+' → '+(rate*(1-drop/100)).toFixed(1)],['Gross saving per member',money(gross/n)]];
  $('#outcomes').innerHTML=stats.map(([s,v])=>'<div><b>'+v+'</b>'+s+'</div>').join('');
+ effects[period]=[drop,renewal];
+ const baseline=before*claim;
+ $('#contrast').innerHTML=[['Current care',before,baseline],['With careAhead',before-avoided,baseline-gross+cost]].map(([label,count,total])=>'<div><span>'+label+'</span><b>'+money(total)+'</b>'+number(count)+' admissions</div>').join('');
  set('#renew','75% → '+(75+renewal)+'%');
  set('#kept',number(Math.abs(n*renewal/100))+(renewal<0?' fewer':' additional')+' renewals');
 }
-function applyCase(i){range.forEach((e,j)=>e.value=cases[i][j]);calculate()}
+function applyCase(i){
+ period=i;range[2].value=effects[i][0];range[5].value=effects[i][1];
+ range[5].parentElement.hidden=$('.retention').hidden=i===0;
+ $('#horizon').textContent='Illustrative only · '+['First 90 days, prorated','First year','Third year alone'][i]+' · Hospital claims plus programme costs. No measured outcomes.';
+ calculate();
+}
+range.forEach((e,j)=>e.value=defaults[j]);
 presets.forEach((p,i)=>p.onclick=()=>applyCase(i));applyCase(1);
-const trends=[['Systolic BP · mmHg',121,125,123,132,131,138],['Fasting glucose · mg/dL',106,111,107,121,125,130],['Sleep · hours',7.5,7.1,7.3,6.8,6.2,5.9],['Walking · minutes / day',35,32,34,29,23,21]];
+const trends=[['Systolic BP · mmHg',121,125,123,132,131,138],['Fasting glucose · mg/dL',106,111,107,121,125,130],['Sleep · hours',7.5,7.1,7.3,6.8,6.2,5.9],['Walking · minutes / day',35,32,34,29,23,21],['Breaths per minute at rest',15,14,16,16,17,18]];
 function trend(i){
  const [unit,...v]=trends[i];
  $('#unit').textContent=unit;
@@ -89,7 +127,8 @@ const topics=[
  [258,314,31,31,$('#signal').textContent,$('#next').textContent],
  [234,436,48,21,'A pattern across lab reports','Your team compares blood sugar results over time. A doctor reviews any change alongside your medicines, meals and routine.'],
  [240,117,37,28,'A change in sleep','You mention waking more often. The team brings your sleep notes and medicine history together for your next consultation.'],
- [275,785,23,27,'A shorter morning walk','You report that walking to the shops has become harder. Your doctor asks what changed and considers whether you need an assessment.']
+ [275,785,23,27,'A shorter morning walk','You report that walking to the shops has become harder. Your doctor asks what changed and considers whether you need an assessment.'],
+ [197,292,28,45,'A shift in breathing','Your care team checks how you felt during each reading. Your doctor can then decide whether a change needs further assessment.']
 ];
 let selected=0,playing=!reduced,visible=false,frame;
 const canvas=$('canvas'),ctx=canvas.getContext('2d');
@@ -141,6 +180,7 @@ function draw(t){
   ctx.fillRect(px+z*5*Math.sin(t/1300)+r*2,py+Math.sin(t/900+px*.01)*2,size,size);
  }
  ctx.globalAlpha=1;
+ anatomy(ctx,t,selected);
  const sweep=55+(t%4500)/4500*970;
  const scan=ctx.createLinearGradient(0,sweep-110,0,sweep);
  scan.addColorStop(0,'#77efe500');scan.addColorStop(1,'#77efe53b');
@@ -151,11 +191,11 @@ function draw(t){
    ctx.strokeStyle='rgba(255,154,102,'+(1-phase)+')';ctx.lineWidth=2;
    ctx.beginPath();ctx.arc(x,y,21+67*phase,0,2*Math.PI);ctx.stroke();
  }
- ctx.fillStyle='#fff3dc';ctx.beginPath();ctx.arc(x,y,7+pulse*2,0,2*Math.PI);ctx.fill();
+ if(selected!==0&&selected!==4){ctx.fillStyle='#fff3dc';ctx.beginPath();ctx.arc(x,y,6+pulse*2,0,2*Math.PI);ctx.fill()}
  ctx.restore();
 }
 let last=-100;
-function run(t){if(t-last>48){draw(t);last=t}if(visible&&playing)frame=requestAnimationFrame(run)}
+function run(t){if(t-last>32){draw(t);last=t}if(visible&&playing)frame=requestAnimationFrame(run)}
 function refresh(){cancelAnimationFrame(frame);draw(performance.now());if(visible&&playing)frame=requestAnimationFrame(run);$('#motion').textContent=playing?'Pause animation':'Play animation'}
 new IntersectionObserver(([entry])=>{visible=entry.isIntersecting;refresh()}).observe(canvas);
 $('#motion').onclick=()=>{playing=!playing;refresh()};
