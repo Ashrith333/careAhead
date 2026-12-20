@@ -3,9 +3,9 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>careAhead — Preventive care at home</title>
 <meta name="description" content="Home visits, doctor consultations and regular follow-ups for your family.">
-<link rel="icon" href="mark.svg?v=circle32"><link rel="stylesheet" href="style.css?v=insights3">
+<link rel="icon" href="mark.svg?v=circle32"><link rel="stylesheet" href="style.css?v=indgroup5">
 <meta name="theme-color" content="#002855">
-<script defer src="anatomy.js?v=circle32"></script><script defer src="site.js?v=insights3"></script></head>
+<script defer src="anatomy.js?v=circle32"></script><script defer src="site.js?v=indgroup5"></script></head>
 <body id="home">
 <header><a class="logo" href="#home" aria-label="CareAhead home"><img class="brand" src="wordmark.svg?v=circle32" alt="CareAhead"></a>
 <nav id="links"><a href="#people">For individuals</a><a href="#partners">For insurers</a><a href="#tech">Technology</a><a href="#faq">FAQs</a><button data-open="staff">Staff login</button></nav>
@@ -50,30 +50,22 @@
 <section id="partners" class="wrap">
 <small>For Indian health insurers &amp; employers</small>
 <h2>What could earlier care save?</h2>
-<p>Explore potential savings for an individual, family floater or group health portfolio. Count each covered family member as one life.</p>
-<div id="population" role="group" aria-label="Illustrative populations"><button aria-pressed="true">General membership</button><button aria-pressed="false">Higher hospital use</button></div>
-<p class="note" id="context"></p>
-<div class="bench"><b>With careAhead</b><div id="presets" role="group" aria-label="Model period"><button>90 days</button><button aria-pressed="true">1 year</button><button>3 years</button><button>5 years</button><button>10 years</button></div></div>
-<p class="note" id="horizon"></p>
-<div class="headlineSavings"><div><span id="totalLabel"></span><strong id="total" aria-live="polite"></strong></div><div id="timeline" aria-label="Cumulative gross savings by period"></div></div>
-<div id="contrast" aria-label="Current care compared with careAhead"></div>
-<div class="quickSavings">Gross savings per member per month <b id="quickMonthly"></b></div><div class="panel">
-<div class="levers"><h3>Your assumptions</h3><div id="ranges"></div></div>
-<div class="results"><div class="mainmetric"><div><span>Illustrative gross savings</span><strong id="monthly" aria-live="polite"></strong><span>per member per month</span></div><div id="dial"><b id="multiple"></b><span>admissions<br>avoided</span></div></div>
-<div class="barlabel">Hospitalisation claims per member per month</div>
-<div class="barlabel">Current care <b id="currentSpend"></b></div><div class="bar"><div id="spend"></div></div>
-<div class="barlabel">With careAhead <b id="projectedSpend"></b></div><div class="bar"><div id="saved"></div></div>
-<div class="kpis" id="outcomes"></div>
-<div class="benefits"><b>Cost of care &amp; claims</b><div id="claimsMetrics"></div>
-<b>Member engagement</b><div id="engage"></div>
-<div class="retention"><b>Annual member retention</b><div id="renew"></div><div id="kept"></div></div></div>
-</div></div>
-<details><summary>How the estimates work</summary>
-<p>These are illustrative scenarios, not measured results or industry benchmarks. One hospitalisation is modelled as one inpatient claim. The share of admissions avoided is the percentage of baseline stays that early care might prevent. For example, 12% means 12 out of every 100 expected stays.</p>
-<p>Annual gross savings equal covered lives × hospitalisations per 1,000 ÷ 1,000 × share avoided × average insurer cost per claim. Monthly savings per member divide that amount by covered lives and 12. The first 90 days use 90/365 of a year. Longer periods sum annual savings with constant membership, risk, utilisation and costs. There is no compounding, inflation or discounting.</p>
-<p>The cost of care estimate covers insurer-funded medical claims. Total claim cost reduction equals the inpatient share of claims spend multiplied by the share of admissions avoided. The incurred claims ratio (ICR) compares net incurred claims with net earned premium. The scenario applies the same percentage saving to net claims, holding premium, reinsurance terms and other claims constant. These two percentages are sensitivity estimates. Programme costs and administration are excluded. Actual total costs could rise.</p>
-<p>Engagement counts members completing at least one care interaction in the selected period. Repeat engagement counts those completing two or more. Renewals start at an illustrative 75% of eligible lives each year. Counts represent covered lives, not distinct policies. Renewal and engagement assumptions do not increase the savings estimate.</p></details>
-<details><summary>How a pilot would validate the model</summary><p>Compare total spending per member per month with a similar group, allowing for baseline risk, benefit differences and late claims. Include changes in outpatient spend and programme costs. Track seven-day discharge follow-up, 30-day readmissions, necessary referrals, patient experience and actual renewals separately. A drop in admissions alone cannot establish better care.</p></details>
+<p>What if earlier care helped prevent 1 in 20 hospital stays? Compare two groups covered by Indian employer health plans.</p>
+<div id="population" role="group" aria-label="Group health cover"><button aria-pressed="true">Employees</button><button aria-pressed="false">Covered parents</button></div>
+<div class="bench"><b id="portfolio"></b><div id="presets" role="group" aria-label="Comparison period"><button>90 days</button><button>1 year</button><button aria-pressed="true">3 years</button><button>5 years</button><button>10 years</button></div></div>
+<div class="score">
+<div class="spotlight" aria-live="polite"><div><span id="totalLabel"></span><strong id="total"></strong><span id="stays"></span></div>
+<div class="compareBars"><div>Current care <b id="today"></b></div><div class="track"><i></i></div><div>With careAhead <b id="future"></b></div><div class="track"><i id="after"></i></div></div></div>
+<p class="scenario" id="scenario"></p>
+<table class="brief"><thead><tr><th scope="col">Scenario</th><th scope="col">Current care</th><th scope="col">With<br>careAhead</th></tr></thead><tbody id="keyFigures"></tbody></table>
+</div>
+<p class="note">Average settlements come from <a href="https://www.pazcare.com/research/employee-health-matters/physical-health">Pazcare’s 2026 group health report</a>. Savings are hypothetical, before programme and other costs.</p>
+<div class="qualityGrid"><div><b>Care quality</b>Track follow-up within 7 days of discharge and unplanned readmissions within 30 days.</div><div><b>Member engagement</b>Track repeat care visits and the share of eligible members who renew.</div><div><b>Total cost of care</b>Compare all medical claims and programme costs per covered life against a similar group.</div></div>
+<details><summary>How the comparison works</summary>
+<p id="basis"></p>
+<p>We use the same 1,000 inpatient claims per year for each group to isolate the difference in average settlement. This is a unit of comparison, not the claim rate per 1,000 people. The source reports approximate settlements across physical health claims. Actual inpatient costs and the cost of preventable stays can differ.</p>
+<p>The example tests 5% fewer stays at a constant average settlement. This is a scenario, not a measured careAhead effect. At 0% fewer stays, gross savings are zero. We prorate 90 days by 90/365 and sum complete years at constant volume and prices. A longer period increases the rupee total only.</p>
+<p>A pilot should compare groups with similar age, health risk and benefits. We would use actual claims, earned premiums and enrolment records to assess changes in the incurred claims ratio and retention, while checking that members receive necessary care.</p></details>
 <button class="cta" data-open="contact" data-purpose="Partnership">Discuss a pilot</button>
 </section>
 <section id="faq" class="wrap block split"><div><div class="label">FAQs</div><h2>Good to know.</h2></div><div>

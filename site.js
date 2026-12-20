@@ -59,86 +59,33 @@ document.querySelectorAll('#people details').forEach((d,i)=>d.ontoggle=()=>{
 
 const number=x=>Math.round(x).toLocaleString('en-IN');
 const money=x=>(x<0?'−':'')+'₹'+(Math.abs(x)>=1e7?(Math.abs(x)/1e7).toFixed(2)+' Cr':Math.abs(x)>=1e5?(Math.abs(x)/1e5).toFixed(2)+' lakh':number(Math.abs(x)));
-let period=1;
+let period=2,portfolio=0;
 const years=[90/365,1,3,5,10];
-const periods=["90 days","1 year","3 years","5 years","10 years"];
-const populations=[[100000,120,85000],[10000,400,150000]];
+const settlements=[44000,59000];
 const cohortButtons=[...document.querySelectorAll('#population button')];
-function loadPopulation(i){
- const [members,rate,amount]=populations[i];
- range[0].value=members;range[1].value=rate;range[3].value=amount;
- calculate();
-}
-const inputs=[
- ['Covered lives',10000,500000,10000,number],
- ['Annual hospitalisations per 1,000',30,600,5,number],
- ['Potential admissions avoided',0,35,1,x=>x+'%'],
- ['Average inpatient claim',20000,200000,5000,x=>'₹'+number(x)],
- ['Extra renewals per 100 lives',0,15,1,x=>'+'+x],
- ['Inpatient share of claims spend',10,100,5,x=>x+'%'],
- ['Current incurred claims ratio',30,150,1,x=>x+'%'],
- ['Members engaging with care',0,100,5,x=>x+'%'],
- ['Engaged members returning',0,100,5,x=>x+'%']
-];
-const range=inputs.map(([name,min,max,step],i)=>{
- const row=document.createElement('label');
- row.innerHTML='<span>'+name+'</span><output></output><input aria-label="'+name+'" type="range" min="'+min+'" max="'+max+'" step="'+step+'">';
- $('#ranges').append(row);
- const el=row.querySelector('input');
- el.oninput=calculate;
- return el;
-});
 const presets=[...document.querySelectorAll('#presets button')];
-function calculate(){
- const fraction=years[period];
- const vals=range.map((e,i)=>{
-  const v=+e.value,s=inputs[i][4](v);
-  e.previousElementSibling.value=s;e.setAttribute('aria-valuetext',s);return v
- });
- presets.forEach((p,i)=>p.setAttribute('aria-pressed',String(i===period)));
- const [n,rate,drop,amount,renewal,inpatient,icr,engaged,repeat]=vals;
- const before=n*rate/1000*fraction, avoided=before*drop/100,gross=avoided*amount;
- const monthly=rate*amount/12000,delta=monthly*drop/100;
- const rupees=x=>'₹'+x.toLocaleString('en-IN',{maximumFractionDigits:2});
+function renderPortfolio(){
+ const amount=settlements[portfolio],duration=years[period];
+ const count=1000*duration,baseline=count*amount,avoided=count*.05,saving=avoided*amount;
  const set=(id,x)=>$(id).textContent=x;
- const groupIndex=populations.findIndex(([members,r,v])=>members===n&&r===rate&&v===amount);
- cohortButtons.forEach((b,i)=>b.setAttribute('aria-pressed',String(i===groupIndex)));
- set('#context',(groupIndex===1?'Higher-use example':groupIndex===0?'General example':'Custom example')+' · '+number(rate)+' admissions per 1,000 members a year at '+rupees(amount)+' per stay. Assumptions only.');
- set('#monthly',rupees(delta));set('#quickMonthly',rupees(delta));set('#currentSpend',rupees(monthly));set('#projectedSpend',rupees(monthly-delta));
- set('#multiple',drop+'%');
- $('#dial').style.setProperty('--fill',drop+'%');
- $('#saved').style.width=(100-drop)+'%';
- $('#spend').style.width='100%';
- const fmt=x=>x.toLocaleString('en-IN',{maximumFractionDigits:2});
- const annual=monthly*12*n*drop/100;
- set('#totalLabel','Potential gross savings over '+periods[period]);
- set('#total',money(gross));
- $('#timeline').innerHTML=years.map((y,i)=>'<div class="'+(period===i?'highlight':'')+'"><span>'+periods[i]+'</span><i><em style="width:'+(annual?y*10:0)+'%"></em></i><b>'+money(annual*y)+'</b></div>').join('');
- const stats=[['Hospital stays avoided',fmt(avoided)],['Saved per life over '+periods[period],rupees(gross/n)],['Annual savings per life',rupees(delta*12)]];
- $('#outcomes').innerHTML=stats.map(([s,v])=>'<div><b>'+v+'</b>'+s+'</div>').join('');
- const metrics=(id,rows)=>$(id).innerHTML=rows.map(([k,v])=>'<div><span>'+k+'</span><strong>'+v+'</strong></div>').join('');
- const reduction=inpatient*drop/100;
- metrics('#claimsMetrics',[
- ['Annual claims per 1,000 lives (inpatient)',rate+' → '+fmt(rate*(1-drop/100))],
- ['Potential reduction in total medical claims cost',fmt(reduction)+'%'],
- ['Illustrative incurred claims ratio (ICR)',icr+'% → '+fmt(icr*(1-reduction/100))+'%']
- ]);
- metrics('#engage',[['Members reached through care',number(n*engaged/100)],['Members with repeat engagement',number(n*engaged*repeat/10000)]]);
- const baseline=before*amount;
- $('#contrast').innerHTML=[['Current care',before,baseline],['With careAhead',before-avoided,baseline-gross]].map(([label,count,total])=>'<div><span>'+label+'</span><b>'+money(total)+'</b>'+number(count)+' admissions</div>').join('');
- set('#renew','75% → '+(75+renewal)+'%');
- set('#kept',number(n*renewal/100)+' additional lives renewed per year across '+number(n)+' eligible lives');
+ cohortButtons.forEach((b,i)=>b.setAttribute('aria-pressed',String(i===portfolio)));
+ presets.forEach((b,i)=>b.setAttribute('aria-pressed',String(i===period)));
+ set('#portfolio','Per 1,000 claims a year');
+ set('#totalLabel','Potential gross savings over '+presets[period].textContent);
+ set('#total',money(saving));set('#stays','About '+number(avoided)+' hospital stays avoided');
+ set('#today',money(baseline));set('#future',money(baseline-saving));
+ $('#after').style.width='95%';
+ set('#scenario','Illustration only · 5% fewer stays at ₹'+number(amount)+' per settled claim. No measured outcomes.');
+ const rows=[
+ ['Hospital stays','Across the period',number(count),number(count-avoided)],
+ ['Monthly spend','Average for the group',money(baseline/duration/12),money((baseline-saving)/duration/12)]
+ ];
+ $('#keyFigures').innerHTML=rows.map(([label,detail,x,y])=>'<tr><th scope="row">'+label+'<span>'+detail+'</span></th><td>'+x+'</td><td>'+y+'</td></tr>').join('');
+ set('#basis','Pazcare reports average settled amounts of about ₹44,000 for employees and ₹59,000 for covered parents. We use settlements rather than amounts billed. A parent’s age alone does not determine medical risk.');
 }
-function applyCase(i){
- period=i;
- range[4].parentElement.hidden=$('.retention').hidden=i===0;
- $('#horizon').textContent='Illustrative only · '+periods[i]+' cumulative'+' · Gross hospital savings before programme and other costs. No measured outcomes.';
- calculate();
-}
-cohortButtons.forEach((b,i)=>b.onclick=()=>loadPopulation(i));
-[100000,120,12,85000,3,80,85,70,60].forEach((v,i)=>range[i].value=v);
-loadPopulation(0);
-presets.forEach((p,i)=>p.onclick=()=>applyCase(i));applyCase(1);
+cohortButtons.forEach((b,i)=>b.onclick=()=>{portfolio=i;renderPortfolio()});
+presets.forEach((b,i)=>b.onclick=()=>{period=i;renderPortfolio()});
+renderPortfolio();
 const topics=[
  [255,313,31,31,'2D echocardiogram','How well does my heart pump?','Watch the chambers squeeze and refill. An ultrasound shows how the heart walls move and how the valves open and close.','Your doctor checks valve movement and the fraction of blood the left ventricle pumps out with each beat, then compares earlier scans if available.','Heart pump'],
  [271,303,19,22,'Coronary calcium CT','Is there calcium in my heart arteries?','The bright flecks represent calcium in plaque in the artery wall. A CT scan measures this build-up. The score alone cannot tell you how blocked an artery is.','When a prevention decision is uncertain, your doctor may use the score alongside cholesterol, blood pressure and family history.','Calcium'],
