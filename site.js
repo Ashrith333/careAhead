@@ -309,3 +309,32 @@ choose(0);
  new IntersectionObserver(([entry])=>{visible=entry.isIntersecting;sync()}).observe(root);
  window.addEventListener('resize',sync);motion.addEventListener('change',sync);document.fonts.ready.then(sync);sync();
 })();
+
+// Keep FAQ and care links pointed at the same section, including on back/forward.
+(()=>{
+ const root=document.querySelector('#services'),switcher=root.querySelector('.helpSwitch');
+ const buttons=[...switcher.querySelectorAll('button')];
+ function show(index){
+   buttons.forEach((button,i)=>{
+     button.setAttribute('aria-pressed',String(index===i));
+     document.getElementById(button.getAttribute('aria-controls')).hidden=index!==i;
+   });
+   switcher.classList.toggle('questions',index===1);
+ }
+ function route(){
+   if(location.hash==='#faq'||location.hash==='#services'){
+     show(Number(location.hash==='#faq'));
+     root.scrollIntoView({block:'start'});
+   }
+ }
+ buttons.forEach((button,i)=>button.addEventListener('click',()=>{
+   show(i);
+   history.replaceState(null,'',i?'#faq':'#services');
+ }));
+ document.querySelectorAll('a[href="#faq"],a[href="#services"]').forEach(link=>{
+   link.addEventListener('click',()=>{if(location.hash===link.hash)route()});
+ });
+ switcher.hidden=false;
+ addEventListener('hashchange',route);
+ route();
+})();
