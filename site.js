@@ -52,11 +52,6 @@ const start=()=>video.play().catch(videoState);
 play.onclick=()=>video.paused?start():video.pause();
 videoState();if(!reduced)start();
 
-const photos=[['visit','A home visit'],['check','A blood pressure check'],['visit','A conversation at home'],['family','Family keeping in touch']];
-document.querySelectorAll('#people details').forEach((d,i)=>d.ontoggle=()=>{
- if(d.open){$('#portrait').src=photos[i][0]+'.webp';$('#portrait').alt=photos[i][1]}
-});
-
 const topics=[
  [255,313,31,31,'2D echocardiogram','How well does my heart pump?','Watch the lower chambers fill, then squeeze. Blue shows blood heading to the lungs. Red shows oxygen-rich blood heading to the body. An echo shows how the walls and valves move.','Your doctor checks valve movement and the fraction of blood the left ventricle pumps out with each beat, then compares earlier scans if available.','Heart pump'],
  [271,303,19,22,'Coronary calcium CT','Is there calcium in my heart arteries?','The bright flecks represent calcium in plaque in the artery wall. A CT scan measures this build-up. The score alone cannot tell you how blocked an artery is.','When a prevention decision is uncertain, your doctor may use the score alongside cholesterol, blood pressure and family history.','Calcium'],
