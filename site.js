@@ -61,14 +61,14 @@ const number=x=>Math.round(x).toLocaleString('en-IN');
 const money=x=>(x<0?'−':'')+'₹'+(Math.abs(x)>=1e7?(Math.abs(x)/1e7).toFixed(2)+' Cr':Math.abs(x)>=1e5?(Math.abs(x)/1e5).toFixed(2)+' lakh':number(Math.abs(x)));
 let period=1;
 const effects=[[3,0],[12,3],[20,5]];
-const defaults=[100000,120,12,85000,6,3];
+const defaults=[100000,120,12,85000,25,3];
 const inputs=[
  ['Covered members',10000,500000,10000,number],
  ['Annual admissions per 1,000',30,300,5,number],
  ['Relative drop in admissions',0,35,1,x=>x+'%'],
  ['Average paid claim',20000,200000,5000,x=>'₹'+number(x)],
- ['Annual programme cost',.5,30,.5,x=>'₹'+x+' Cr'],
- ['Renewal uplift',-5,15,1,x=>x+' pp']
+ ['Programme share of savings',10,50,5,x=>x+'%'],
+ ['Extra renewals per 100 members',0,15,1,x=>'+'+x]
 ];
 const range=inputs.map(([name,min,max,step],i)=>{
  const row=document.createElement('label');
@@ -86,27 +86,28 @@ function calculate(){
   e.previousElementSibling.value=s;e.setAttribute('aria-valuetext',s);return v
  });
  presets.forEach((p,i)=>p.setAttribute('aria-pressed',String(i===period)));
- const [n,rate,drop,claim,budget,renewal]=vals;
- const before=n*rate/1000*fraction, avoided=before*drop/100,cost=budget*1e7*fraction,gross=avoided*claim,net=gross-cost,ratio=gross/cost;
+ const [n,rate,drop,claim,share,renewal]=vals;
+ const before=n*rate/1000*fraction, avoided=before*drop/100,gross=avoided*claim,cost=gross*share/100,net=gross-cost;
  const set=(id,x)=>$(id).textContent=x;
  set('#net',money(net));set('#gross',money(gross));set('#cost',money(cost));
- set('#multiple',ratio.toFixed(2)+'×');set('#roi',((ratio-1)*100).toFixed(1)+'% net ROI');
- $('#net').style.color=net<0?'#ffad94':'#92eddf';
- $('#dial').style.setProperty('--fill',100*gross/(gross+cost)+'%');
- $('#saved').style.width=100*gross/Math.max(gross,cost)+'%';
- $('#spend').style.width=100*cost/Math.max(gross,cost)+'%';
- const stats=[['Admissions avoided',number(avoided)],['Hospital days avoided',number(avoided*5)],['Stays to break even',number(Math.ceil(cost/claim))],['Net per member / month',money(net/n/12/fraction)],['Annual admissions per 1,000',rate+' → '+(rate*(1-drop/100)).toFixed(1)],['Gross saving per member',money(gross/n)]];
+ set('#multiple',gross?(100-share)+'%':'—');
+ set('#roi',gross?'For every ₹100 saved, the insurer keeps ₹'+(100-share)+' and the programme receives ₹'+share+'.':'No reduction assumed. No fee or savings.');
+ $('#net').style.color='#92eddf';
+ $('#dial').style.setProperty('--fill',(gross?100-share:0)+'%');
+ $('#saved').style.width=gross?'100%':'0%';
+ $('#spend').style.width=(gross?share:0)+'%';
+ const stats=[['Expected stays avoided',avoided.toLocaleString('en-IN',{maximumFractionDigits:1})],['Hospital days avoided',number(avoided*5)],['Saving per member',net/n<100?'₹'+(net/n).toFixed(2):money(net/n)]];
  $('#outcomes').innerHTML=stats.map(([s,v])=>'<div><b>'+v+'</b>'+s+'</div>').join('');
  effects[period]=[drop,renewal];
  const baseline=before*claim;
  $('#contrast').innerHTML=[['Current care',before,baseline],['With careAhead',before-avoided,baseline-gross+cost]].map(([label,count,total])=>'<div><span>'+label+'</span><b>'+money(total)+'</b>'+number(count)+' admissions</div>').join('');
  set('#renew','75% → '+(75+renewal)+'%');
- set('#kept',number(Math.abs(n*renewal/100))+(renewal<0?' fewer':' additional')+' renewals');
+ set('#kept',number(n*renewal/100)+' additional renewals among '+number(n)+' eligible members');
 }
 function applyCase(i){
  period=i;range[2].value=effects[i][0];range[5].value=effects[i][1];
  range[5].parentElement.hidden=$('.retention').hidden=i===0;
- $('#horizon').textContent='Illustrative only · '+['First 90 days, prorated','First year','Third year alone'][i]+' · Hospital claims plus programme costs. No measured outcomes.';
+ $('#horizon').textContent='Illustrative only · '+['First 90 days, prorated','First year','Third year alone'][i]+' · Hospital claims plus the modelled fee. Actual results may differ.';
  calculate();
 }
 range.forEach((e,j)=>e.value=defaults[j]);
@@ -121,6 +122,51 @@ const topics=[
  [117,421,20,28,'HbA1c blood test','How has my blood sugar changed?','The gold dots represent glucose attached to haemoglobin in red blood cells. HbA1c reflects average blood sugar over roughly three months.','Your doctor compares the result with your personal target and reviews medicines, meals and activity with you.','Blood sugar'],
  [180,225,23,24,'Haemoglobin · Blood count','How does my blood carry oxygen?','Red cells carry oxygen from the lungs to your tissues using a protein called haemoglobin. A blood count measures how much of this protein is in your blood.','If haemoglobin is low, your doctor looks at other blood counts and symptoms to decide what could be causing it.','Oxygen']
 ];
+const measures=['Echo reports reviewed and indicated cardiology visits completed.','Follow-up discussions after a calcium score and agreed prevention plans.','Time to ECG review and follow-up for intermittent symptoms.','Completion of indicated kidney tests and follow-up of abnormal results.','Lung function reviews and emergency visits for breathing problems.','Members with repeat readings and clinician-reviewed plans.','Repeat HbA1c when due and progress toward individual targets.','Low haemoglobin results reviewed and follow-up completed.'];
+topics.forEach((v,i)=>v.push(measures[i],i));
+const extras=[
+[200,843,8,'Leg pain','Why do my calves hurt when I walk?','Notice how far you walk before pain starts and whether rest helps. Muscles, nerves and circulation can all play a role.','A doctor can check pulses and may compare ankle and arm pressures. New pain with swelling in one leg needs urgent assessment.','Walking distance and completion of indicated vascular referrals.'],
+[275,785,9,'Knee pain','Why do stairs hurt my knees?','Describe any stiffness, swelling or recent injury and which steps hurt most.','A clinician can assess movement and strength. A hot, swollen joint with fever needs urgent care.','Change in stair use, pain scores and physiotherapy follow-up.'],
+[240,466,10,'Back pain','Why does my back hurt when I sit?','New loss of bladder or bowel control or numbness around the groin with back pain needs emergency care.','For ongoing pain, a clinician can check movement, strength and whether pain travels down a leg.','Return to daily activity and repeat urgent visits.'],
+[282,950,8,'Swelling','Why is one leg suddenly swollen?','Seek urgent medical assessment for new swelling and pain in one leg. If you also have chest pain or trouble breathing, call 112 immediately.','A doctor may order an ultrasound to check for a clot. Do not wait for a home visit.','Time to urgent assessment and completion of recommended imaging.'],
+[194,988,11,'Numb feet','Why do my feet tingle?','Note where sensation changes, whether both feet are affected and any skin breaks.','A clinician may check feeling, circulation and blood sugar. With diabetes, seek urgent care for a new foot wound.','Foot checks completed and time to wound assessment.'],
+[320,225,9,'Shoulder','Why is reaching overhead painful?','Think about reaching a shelf or getting dressed. Note which movements feel restricted.','Your clinician can examine your shoulder and discuss a plan for restoring movement.','Shoulder function and completion of rehabilitation visits.'],
+[240,105,12,'Headache','When should a headache worry me?','Call 112 for a sudden, extremely painful headache, or one with new weakness, confusion or trouble speaking.','For recurring headaches, a diary of timing, triggers and medicine use can help your doctor assess the pattern.','Headache days and follow-up after urgent visits.'],
+[210,785,13,'Falls','Why am I less steady on my feet?','Tell your team about near falls, dizziness, changes in vision and any recent medicine changes.','A clinician can assess balance, review medicines and discuss trip hazards at home.','Falls with injury and completion of a home safety review.'],
+[210,275,4,'Breathless','Why am I breathless climbing stairs?','Call 112 for severe trouble breathing, chest tightness or difficulty speaking because you cannot get enough air.','New or worsening breathlessness needs prompt assessment. Your doctor may check oxygen levels, heart and lungs.','Timely assessment and repeat emergency visits.'],
+[253,314,0,'Chest pain','Could chest pressure be urgent?','Call 112 immediately for sudden chest pressure that persists, spreads to the arm or jaw, or comes with sweating or breathlessness.','Do not wait for a callback. Emergency clinicians can check the heart with an ECG and blood tests.','Time to emergency evaluation and follow-up after discharge.'],
+[252,305,2,'Fast pulse','Why is my heart racing?','Call 112 if palpitations persist or come with chest pain, breathlessness or fainting.','For brief episodes that have passed, note the timing and triggers. Your doctor may review medicines and recommend an ECG.','Rhythm evaluations completed and recurring symptoms.'],
+[239,117,13,'Dizziness','Why do I feel dizzy standing up?','Call 112 for sudden facial droop, arm weakness or trouble speaking, even if symptoms pass.','For recurring light-headedness, a clinician can check blood pressure lying down and standing and review medicines.','Blood pressure reviews and fall-related visits.'],
+[239,180,14,'Snoring','Why am I sleepy after a full night?','Loud snoring, pauses in breathing during sleep and daytime sleepiness are worth discussing together.','Your doctor may suggest a sleep study. Ask someone who has noticed breathing pauses what they saw.','Indicated sleep studies completed and daytime symptom changes.'],
+[280,385,7,'Fatigue','Why do I feel tired all the time?','Describe how long it has lasted and whether it affects work or daily tasks. Sleep, mood and physical health can all contribute.','A doctor may review sleep and medicines and consider blood counts, thyroid or glucose tests.','Symptom improvement and completion of indicated tests.'],
+[240,412,6,'Thirst','Why am I thirsty and urinating often?','Mention changes in weight, energy and how often you wake to use the bathroom.','A doctor can check glucose levels and consider other causes. Arrange an assessment promptly.','Time to glucose testing and follow-up of abnormal results.'],
+[240,536,15,'Urine pain','Why does it burn when I pass urine?','Seek urgent care if you also have fever, shivering, pain in your side or back, or blood in the urine.','A clinician can check for infection and decide whether a urine sample is needed.','Repeat urinary symptoms and unplanned visits after treatment.'],
+[240,302,16,'Discharge','I’m home from hospital. What now?','Start with your discharge papers. Which medicines changed, what results are pending and when is your next visit?','Your team can reconcile the plan and arrange follow-up. Follow the hospital’s urgent return instructions.','Seven-day follow-up and unplanned readmissions within 30 days.'],
+[85,537,17,'Medicines','Which tablets should I still take?','Gather prescriptions, supplements and the medicines you actually use, including any recent changes.','Ask your doctor or pharmacist to check for duplicates and clarify instructions before changing doses.','Medication reviews completed and discrepancies resolved.'],
+[151,269,5,'Home BP','My readings vary. Which ones matter?','Bring dated readings and your monitor. Include the time of day and how you felt.','Your team can check technique and cuff size and help your doctor review the pattern.','Repeat readings and blood pressure follow-up.'],
+[190,987,11,'Foot care','I have diabetes. What about my feet?','A new blister, wound or colour change needs urgent clinical review, even if your foot does not hurt.','A clinician can check the skin, circulation and sensation and arrange wound care when needed.','Time to wound review and follow-up until healing.'],
+[205,286,4,'Inhalers','Am I using my inhaler correctly?','Bring your inhaler and describe how often symptoms interrupt sleep or activities. Severe breathing difficulty is an emergency.','A clinician can watch your technique and review the plan for worsening symptoms.','Technique checks and urgent visits for breathing flare-ups.'],
+[275,411,3,'Kidneys','My kidney report changed. What next?','Bring previous results and your current list of medicines. One result gives only part of the picture.','Your doctor can compare blood and urine results and decide when to repeat them.','Repeat tests when due and kidney referrals completed.'],
+[239,116,14,'Sleep','Why do I keep waking up?','Keep a short record of waking times, discomfort, snoring and daytime tiredness.','A doctor can review sleep habits, medicines and symptoms that may interrupt rest.','Sleep quality and daytime functioning at follow-up.'],
+[250,316,16,'Follow-up','Who checks my pending reports?','Keep a list of outstanding tests, expected dates and the clinician responsible for each result.','Agree how the team will contact you and what to do if you have not heard back.','Time to review, patient notification and overdue follow-ups.']
+];
+const allTopics=topics.concat(extras.map(([x,y,icon,label,q,s,r,m])=>[x,y,28,30,label,q,s,r,label,m,icon]));
+const groupButtons=[...document.querySelectorAll('.groups button')];
+const finder=$('#finder');
+finder.innerHTML=groupButtons.map((b,g)=>'<optgroup label="'+b.textContent.replace('&','&amp;')+'">'+allTopics.slice(g*8,g*8+8).map((v,i)=>'<option value="'+(g*8+i)+'">'+v[8]+' · '+v[5]+'</option>').join('')+'</optgroup>').join('');
+let group=0;
+function choose(n){
+ group=Math.floor(n/8);
+ groupButtons.forEach((b,j)=>b.setAttribute('aria-pressed',String(j===group)));
+ for(let j=0;j<8;j++){
+  const v=topics[j]=allTopics[group*8+j],b=lenses[j].button;
+  b.querySelector('span').textContent=v[8];b.setAttribute('aria-label',v[8]+' — '+v[5]);
+ }
+ selectTest(n%8);
+}
+groupButtons.forEach((b,i)=>b.onclick=()=>choose(i*8));
+finder.onchange=()=>choose(+finder.value);
+
 const lenses=topics.map((topic,i)=>{
  const a=(i-2)*Math.PI/4,button=document.createElement('button');
  button.style.left=(50+40*Math.cos(a))+'%';
@@ -133,8 +179,8 @@ const lenses=topics.map((topic,i)=>{
 });
 const zoom=$('#zoom').getContext('2d');
 function paintLenses(t){
- lenses.forEach(({c},i)=>lens(c,i,t));
- lens(zoom,selected,t);
+ lenses.forEach(({c},i)=>lens(c,topics[i][10],t));
+ lens(zoom,topics[selected][10],t);
 }
 let selected=0,playing=!reduced,visible=false,frame;
 const canvas=$('#human'),ctx=canvas.getContext('2d');
@@ -186,7 +232,7 @@ function draw(t){
   ctx.fillRect(px+z*5*Math.sin(t/1300)+r*2,py+Math.sin(t/900+px*.01)*2,size,size);
  }
  ctx.globalAlpha=1;
- anatomy(ctx,t,selected);
+ anatomy(ctx,t,topics[selected][10]);
  paintLenses(t);
  const sweep=55+(t%4500)/4500*970;
  const scan=ctx.createLinearGradient(0,sweep-110,0,sweep);
@@ -210,6 +256,9 @@ $('#motion').onclick=()=>{playing=!playing;refresh()};
 function selectTest(i){
  selected=i;
  const [, , , ,title,question,shows,review]=topics[i];
+ finder.value=String(group*8+i);
+ $('#measure').textContent=topics[i][9];
+ $('#shows').classList.toggle('urgent',/112|emergency|urgent/i.test(shows));
  $('#test').textContent=title;
  $('#question').textContent=question;
  $('#shows').textContent=shows;
@@ -218,5 +267,5 @@ function selectTest(i){
  if(playing)$('#zoom').animate([{transform:'scale(.74)',opacity:.3},{transform:'scale(1)',opacity:1}],{duration:350});
  refresh();
 }
-$('#advance').onclick=()=>selectTest((selected+1)%topics.length);
-selectTest(0);
+$('#advance').onclick=()=>choose((group*8+selected+1)%allTopics.length);
+choose(0);
