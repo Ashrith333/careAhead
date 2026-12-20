@@ -501,3 +501,8 @@ html:has(#topicSheet[open]){overflow:hidden}
 #partners .milestones b{font-size:clamp(15px,4.6vw,22px)}
 #partners #savings{font-size:clamp(36px,10vw,56px)}
 }
+#partners #portfolioCaption{font-size:16px;font-weight:650;color:#123854;margin:20px 0 0}
+#partners .distribution{margin-top:8px}
+#partners #coverage{margin-bottom:0}
+#partners .tenYear>div>span:first-child{font-weight:650;color:white}
+@media(max-width:740px){#partners .tenYear>div:not(:last-child)>span:first-child{display:block;min-height:3em}#partners .tenYear{align-items:start}}
