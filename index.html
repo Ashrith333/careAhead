@@ -3,7 +3,7 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>careAhead — Preventive care at home</title>
 <meta name="description" content="Home visits, doctor consultations and regular follow-ups for your family.">
-<link rel="icon" href="mark.svg?v=circle32"><link rel="stylesheet" href="style.css?v=story16">
+<link rel="icon" href="mark.svg?v=circle32"><link rel="stylesheet" href="style.css?v=services17">
 <meta name="theme-color" content="#002855">
 <script defer src="anatomy.js?v=story16"></script><script defer src="site.js?v=story16"></script></head>
 <body id="home">
@@ -16,7 +16,7 @@
 <video muted loop playsinline preload="metadata" poster="poster.webp" src="care.mp4" aria-hidden="true"></video>
 <div class="copy"><h1>Your care team,<br>at home<span>.</span></h1>
 <p>Home visits, doctor consultations and a team that follows up, so you know what to do next.</p>
-<div class="choices"><button class="cta" data-open="contact">Talk to our team</button><a href="#people">Explore care</a></div></div>
+<div class="choices"><button class="cta" data-open="contact">Talk to our team</button><a href="#services">Explore care</a></div></div>
 <div class="base"><button id="play" aria-label="Play video"></button></div>
 </section>
 <section id="people" aria-labelledby="familyTitle">
@@ -27,6 +27,40 @@
 <div class="storyNav"><button aria-label="Previous benefit" id="backCare">↑</button><div id="steps"></div><button aria-label="Next benefit" id="nextCare">↓</button></div>
 <button data-open="contact" class="cta localCare">Check availability in your area</button>
 </div></section>
+<section id="services" aria-labelledby="servicesTitle"><div class="wrap">
+<div class="serviceIntro"><small>Explore our care</small><h2 id="servicesTitle">What can we help you with?</h2>
+<p>Ask about care for yourself or a loved one. We’ll check what’s available in your area and explain which services we can arrange with other providers.</p>
+<button class="cta" data-open="contact">Ask about care</button></div>
+<div class="serviceList">
+<details open>
+<summary><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10 12 3l9 7M5 9v12h14V9M9 14h6m-3-3v6"/></svg>Home visits &amp; doctor consultations</summary>
+<div><h3>What should I keep ready for a home visit?</h3><p>Keep your prescriptions and recent reports handy. We’ll ask what’s been bothering you, check relevant readings and help you prepare questions for the doctor.</p></div>
+</details>
+<details>
+<summary><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12h5l3-8 4 16 3-8h5"/></svg>BP, diabetes &amp; heart health</summary>
+<div><h3>My sugar readings keep changing. Who can help me make sense of them?</h3><p>We’ll put your readings alongside your meals, medicines and symptoms so your doctor can review the pattern. Together, we’ll agree on what to track before your next visit.</p></div>
+</details>
+<details>
+<summary><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 2h9l4 4v16H5V2Z M14 2v5h5M9 12h6M9 16h4"/></svg>Tests, reports &amp; medicines</summary>
+<div><h3>I have reports from two labs and prescriptions from different doctors.</h3><p>We’ll organise your results by date and make one medicine list. Your doctor can review changes, clarify instructions and advise when a repeat test is due.</p></div>
+</details>
+<details>
+<summary><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 15A9 9 0 0 1 9 3a9 9 0 1 0 11 12ZM17 3v6m-3-3h6"/></svg>Stress, sleep &amp; emotional health</summary>
+<div><h3>I’ve been lying awake worrying. Can I talk to someone?</h3><p>You can talk privately with your care team about sleep, mood or stress. We’ll listen and help you find a counsellor or mental health professional if you’d like more support.</p></div>
+</details>
+<details>
+<summary><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16M5 8h14v12H5ZM9 8V4h6v4M12 14v4m-2-2h4"/></svg>Recovery after a hospital stay</summary>
+<div><h3>We’re home from hospital. What do we do first?</h3><p>We’ll walk through the discharge summary with you, note changes to medicines and mark follow-up dates. We can also help organise questions for your specialist.</p></div>
+</details>
+<details>
+<summary><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 4C7 3 3 9 6 17c8 4 15-2 14-13ZM3 21 15 9"/></svg>Food, movement &amp; daily routines</summary>
+<div><h3>Can I work towards my health goals while eating what my family eats?</h3><p>Tell us what a typical day looks like, from breakfast to your evening walk. We’ll help you choose a small goal that fits your household and your doctor’s advice, then check how it went.</p></div>
+</details>
+<details>
+<summary><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 12a4 4 0 1 0 0-8 4 4 0 1 0 0 8ZM1 21a7 7 0 0 1 14 0M16 5a3 3 0 0 1 0 6m1 4q5 0 5 6"/></svg>Family &amp; caregiver support</summary>
+<div><h3>I live in another city. How can I stay involved in Amma’s care?</h3><p>With her permission, we’ll share a visit summary, explain what’s coming up and agree on who will help with appointments, refills or transport.</p></div>
+</details>
+</div></div></section>
 <section id="tech"><div class="wrap">
 <small>Inside careAhead &nbsp; / &nbsp; Interactive demo</small>
 <h2>What do your tests tell you?</h2>

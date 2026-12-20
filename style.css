@@ -518,3 +518,30 @@ html:has(#topicSheet[open]){overflow:hidden}
 .sliding .localCare{justify-self:center;font-size:16px;margin-top:12px}
 }
 @media(max-height:740px) and (max-width:850px){.sliding #careArt{width:min(83vw,35svh)}.sliding .localCare{margin-top:5px}.sliding .storyCopy h3{font-size:24px}}
+
+/* Family services */
+#services{background:linear-gradient(125deg,#e2f3ef,#f5f9f6 55%,#fff6ed);padding:clamp(60px,8vw,124px) 0}
+#services .wrap{display:grid;grid-template-columns:38% 56%;gap:6%;align-items:start}
+.serviceIntro{position:sticky;top:48px}
+.serviceIntro p{max-width:38ch;text-wrap:pretty}
+.serviceList details{padding:0;border:0;border-radius:20px;background:#ffffffab;margin-bottom:10px;transition:background .3s}
+.serviceList details[open]{background:white;box-shadow:0 14px 32px #15494109}
+.serviceList summary{display:grid;grid-template-columns:30px 1fr 24px;align-items:center;padding:21px 24px;line-height:1.25;letter-spacing:-.025em}
+.serviceList svg{width:26px;fill:none;stroke:#087563;stroke-width:1.65;stroke-linecap:round;stroke-linejoin:round}
+.serviceList summary:after{font-size:25px;font-weight:400;text-align:center}
+.serviceList details>div{padding:0 30px 26px 68px}
+.serviceList h3{font-size:18px;line-height:1.35;font-weight:600;text-wrap:pretty}
+.serviceList p{margin:9px 0 0;text-wrap:pretty}
+@media(prefers-reduced-motion:no-preference){
+.serviceList details[open]>div{animation:answerIn .32s ease-out}
+.serviceList details[open] path{animation:traceCare .65s ease-out;stroke-dasharray:160}
+@keyframes answerIn{from{opacity:0;transform:translateY(7px)}}
+@keyframes traceCare{from{stroke-dashoffset:160}to{stroke-dashoffset:0}}}
+@media(max-width:850px),(max-height:520px){
+#services .wrap{display:flex;flex-direction:column;gap:24px}
+.serviceIntro{position:static}
+.serviceIntro p{max-width:54ch;font-size:17px;margin:16px 0}
+.serviceList{width:100%}
+.serviceList summary{padding:17px 14px;grid-template-columns:24px 1fr 20px;gap:10px;font-size:18px}
+.serviceList details>div{padding:0 18px 22px}
+.serviceList p{font-size:16px}}
