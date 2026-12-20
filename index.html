@@ -3,9 +3,9 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>careAhead — Preventive care at home</title>
 <meta name="description" content="Home visits, doctor consultations and regular follow-ups for your family.">
-<link rel="icon" href="mark.svg?v=circle32"><link rel="stylesheet" href="style.css?v=quickview">
+<link rel="icon" href="mark.svg?v=circle32"><link rel="stylesheet" href="style.css?v=impact2">
 <meta name="theme-color" content="#002855">
-<script defer src="anatomy.js?v=circle32"></script><script defer src="site.js?v=quickview"></script></head>
+<script defer src="anatomy.js?v=circle32"></script><script defer src="site.js?v=impact2"></script></head>
 <body id="home">
 <header><a class="logo" href="#home" aria-label="CareAhead home"><img class="brand" src="wordmark.svg?v=circle32" alt="CareAhead"></a>
 <nav id="links"><a href="#people">For individuals</a><a href="#partners">For insurers</a><a href="#tech">Technology</a><a href="#faq">FAQs</a><button data-open="staff">Staff login</button></nav>
@@ -50,20 +50,23 @@
 <section id="partners" class="wrap">
 <small>For insurers &amp; employers</small>
 <h2>More time at home.<br>Fewer avoidable stays.</h2>
-<p>Explore a hypothetical shared-savings agreement. The insurer pays a percentage of hospital claims saved, with no fixed fee. If claims stay the same, the fee is zero.</p><p class="note">This example assumes admissions fall or stay level. It excludes other costs, including additional outpatient care and administration. Actual total costs could rise.</p>
+<p>What could fewer hospital stays mean for each member? Choose a starting point and adjust the numbers for your population.</p>
+<div id="population" role="group" aria-label="Illustrative populations"><button aria-pressed="true">General membership</button><button aria-pressed="false">Higher hospital use</button></div>
+<p class="note" id="context"></p>
 <div class="bench"><b>With careAhead</b><div id="presets" role="group" aria-label="Model period"><button>First 90 days</button><button aria-pressed="true">Year 1</button><button>Year 3</button></div></div>
 <p class="note" id="horizon"></p>
 <div id="contrast" aria-label="Current care compared with careAhead"></div>
-<div class="panel">
+<div class="quickSavings">Gross savings per member per month <b id="quickMonthly"></b></div><div class="panel">
 <div class="levers"><h3>Your assumptions</h3><div id="ranges"></div></div>
-<div class="results"><div class="mainmetric"><div><span>Insurer savings after the fee</span><strong id="net"></strong><span id="roi"></span></div><div id="dial"><b id="multiple"></b>insurer keeps</div></div>
-<div class="barlabel">Gross claim savings <b id="gross"></b></div><div class="bar"><div id="saved"></div></div>
-<div class="barlabel">Savings-linked fee <b id="cost"></b></div><div class="bar"><div id="spend"></div></div>
+<div class="results"><div class="mainmetric"><div><span>Illustrative gross savings</span><strong id="monthly" aria-live="polite"></strong><span>per member per month</span></div><div id="dial"><b id="multiple"></b>assumed drop</div></div>
+<div class="barlabel">Monthly hospital spend per member</div>
+<div class="barlabel">Current care <b id="currentSpend"></b></div><div class="bar"><div id="spend"></div></div>
+<div class="barlabel">With careAhead <b id="projectedSpend"></b></div><div class="bar"><div id="saved"></div></div>
 <div class="kpis" id="outcomes"></div>
 <div class="retention"><b>Members who renew</b><div id="renew"></div><div id="kept"></div><span>We start with 75 renewals per 100 members. Extra renewals are counted separately because their value depends on premiums and future claims.</span></div></div></div>
-<details><summary>How the estimates work</summary><p>All scenarios are hypothetical. The first 90 days use 90/365 of annual admissions and costs. Years 1 and 3 each show one year, with no cumulative savings or inflation. The early, first-year and third-year examples assume a 3%, 12% and 20% relative drop in admissions respectively. You can adjust each assumption. Expected admissions equal members × admissions per 1,000 ÷ 1,000. The assumed relative reduction gives avoided admissions. Multiply by average paid claim for gross savings, or by five assumed days per stay for hospital days avoided.</p>
-<p>The illustrative fee is 10–50% of gross savings. The insurer keeps the rest. This shows how savings could be split, not a price quote or a full return on investment. The cost of providing care may exceed the fee. A real agreement would need a verified baseline, quality safeguards and a review of total costs.</p><p>Each eligible member has one renewal opportunity per year. For example, three extra renewals per 100 take the rate from 75% to 78%. The first 90 days exclude renewals.</p></details>
-<details><summary>How a pilot would validate the model</summary><p>Compare paid claims per member-month with a similar group, allowing for baseline risk, benefit differences and late claims. Include changes in outpatient spend and programme costs. Track seven-day discharge follow-up, 30-day readmissions, necessary referrals, patient experience and actual renewals separately. A drop in admissions alone cannot establish better care.</p></details>
+<details><summary>How the estimates work</summary><p>These examples use hypothetical inputs, not measured results or population benchmarks. Monthly hospital spend per member equals annual admissions per 1,000 divided by 1,000, multiplied by the average cost per stay and divided by 12. Multiply by the assumed relative drop in admissions to get gross monthly savings per member. The model holds cost per stay constant.</p>
+<p>Period totals cover 90/365 of a year or one full year. Year 3 is shown separately. The starting reductions of 3%, 12% and 20% are adjustable. Programme costs, other medical spending and administration are excluded. Actual total costs could rise. Age alone does not establish higher hospital use.</p><p>Each eligible member has one renewal opportunity per year. For example, three extra renewals per 100 take the rate from 75% to 78%. The first 90 days exclude renewals.</p></details>
+<details><summary>How a pilot would validate the model</summary><p>Compare total spending per member per month with a similar group, allowing for baseline risk, benefit differences and late claims. Include changes in outpatient spend and programme costs. Track seven-day discharge follow-up, 30-day readmissions, necessary referrals, patient experience and actual renewals separately. A drop in admissions alone cannot establish better care.</p></details>
 <button class="cta" data-open="contact" data-purpose="Partnership">Discuss a pilot</button>
 </section>
 <section id="faq" class="wrap block split"><div><div class="label">FAQs</div><h2>Good to know.</h2></div><div>

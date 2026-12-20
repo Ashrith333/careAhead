@@ -61,13 +61,18 @@ const number=x=>Math.round(x).toLocaleString('en-IN');
 const money=x=>(x<0?'−':'')+'₹'+(Math.abs(x)>=1e7?(Math.abs(x)/1e7).toFixed(2)+' Cr':Math.abs(x)>=1e5?(Math.abs(x)/1e5).toFixed(2)+' lakh':number(Math.abs(x)));
 let period=1;
 const effects=[[3,0],[12,3],[20,5]];
-const defaults=[100000,120,12,85000,25,3];
+const populations=[[100000,120,85000],[10000,400,150000]];
+const cohortButtons=[...document.querySelectorAll('#population button')];
+function loadPopulation(i){
+ const [members,rate,amount]=populations[i];
+ range[0].value=members;range[1].value=rate;range[3].value=amount;
+ calculate();
+}
 const inputs=[
  ['Covered members',10000,500000,10000,number],
- ['Annual admissions per 1,000',30,300,5,number],
+ ['Annual admissions per 1,000',30,600,5,number],
  ['Relative drop in admissions',0,35,1,x=>x+'%'],
- ['Average paid claim',20000,200000,5000,x=>'₹'+number(x)],
- ['Programme share of savings',10,50,5,x=>x+'%'],
+ ['Average cost per stay',20000,200000,5000,x=>'₹'+number(x)],
  ['Extra renewals per 100 members',0,15,1,x=>'+'+x]
 ];
 const range=inputs.map(([name,min,max,step],i)=>{
@@ -86,31 +91,36 @@ function calculate(){
   e.previousElementSibling.value=s;e.setAttribute('aria-valuetext',s);return v
  });
  presets.forEach((p,i)=>p.setAttribute('aria-pressed',String(i===period)));
- const [n,rate,drop,claim,share,renewal]=vals;
- const before=n*rate/1000*fraction, avoided=before*drop/100,gross=avoided*claim,cost=gross*share/100,net=gross-cost;
+ const [n,rate,drop,amount,renewal]=vals;
+ const before=n*rate/1000*fraction, avoided=before*drop/100,gross=avoided*amount;
+ const monthly=rate*amount/12000,delta=monthly*drop/100;
+ const rupees=x=>'₹'+x.toLocaleString('en-IN',{maximumFractionDigits:2});
  const set=(id,x)=>$(id).textContent=x;
- set('#net',money(net));set('#gross',money(gross));set('#cost',money(cost));
- set('#multiple',gross?(100-share)+'%':'—');
- set('#roi',gross?'For every ₹100 saved, the insurer keeps ₹'+(100-share)+' and the programme receives ₹'+share+'.':'No reduction assumed. No fee or savings.');
- $('#net').style.color='#92eddf';
- $('#dial').style.setProperty('--fill',(gross?100-share:0)+'%');
- $('#saved').style.width=gross?'100%':'0%';
- $('#spend').style.width=(gross?share:0)+'%';
- const stats=[['Expected stays avoided',avoided.toLocaleString('en-IN',{maximumFractionDigits:1})],['Hospital days avoided',number(avoided*5)],['Saving per member',net/n<100?'₹'+(net/n).toFixed(2):money(net/n)]];
+ const groupIndex=populations.findIndex(([members,r,v])=>members===n&&r===rate&&v===amount);
+ cohortButtons.forEach((b,i)=>b.setAttribute('aria-pressed',String(i===groupIndex)));
+ set('#context',(groupIndex===1?'Higher-use example':groupIndex===0?'General example':'Custom example')+' · '+number(rate)+' admissions per 1,000 members a year at '+rupees(amount)+' per stay. Assumptions only.');
+ set('#monthly',rupees(delta));set('#quickMonthly',rupees(delta));set('#currentSpend',rupees(monthly));set('#projectedSpend',rupees(monthly-delta));
+ set('#multiple',drop+'%');
+ $('#dial').style.setProperty('--fill',drop+'%');
+ $('#saved').style.width=(100-drop)+'%';
+ $('#spend').style.width='100%';
+ const stats=[['Gross savings',money(gross)],['Per member this period',rupees(gross/n)],['Expected stays avoided',avoided.toLocaleString('en-IN',{maximumFractionDigits:1})]];
  $('#outcomes').innerHTML=stats.map(([s,v])=>'<div><b>'+v+'</b>'+s+'</div>').join('');
  effects[period]=[drop,renewal];
- const baseline=before*claim;
- $('#contrast').innerHTML=[['Current care',before,baseline],['With careAhead',before-avoided,baseline-gross+cost]].map(([label,count,total])=>'<div><span>'+label+'</span><b>'+money(total)+'</b>'+number(count)+' admissions</div>').join('');
+ const baseline=before*amount;
+ $('#contrast').innerHTML=[['Current care',before,baseline],['With careAhead',before-avoided,baseline-gross]].map(([label,count,total])=>'<div><span>'+label+'</span><b>'+money(total)+'</b>'+number(count)+' admissions</div>').join('');
  set('#renew','75% → '+(75+renewal)+'%');
  set('#kept',number(n*renewal/100)+' additional renewals among '+number(n)+' eligible members');
 }
 function applyCase(i){
- period=i;range[2].value=effects[i][0];range[5].value=effects[i][1];
- range[5].parentElement.hidden=$('.retention').hidden=i===0;
- $('#horizon').textContent='Illustrative only · '+['First 90 days, prorated','First year','Third year alone'][i]+' · Hospital claims plus the modelled fee. Actual results may differ.';
+ period=i;range[2].value=effects[i][0];range[4].value=effects[i][1];
+ range[4].parentElement.hidden=$('.retention').hidden=i===0;
+ $('#horizon').textContent='Illustrative only · '+['First 90 days, prorated','First year','Third year alone'][i]+' · Hospital spending only, before programme and other costs.';
  calculate();
 }
-range.forEach((e,j)=>e.value=defaults[j]);
+cohortButtons.forEach((b,i)=>b.onclick=()=>loadPopulation(i));
+range[2].value=effects[period][0];range[4].value=effects[period][1];
+loadPopulation(0);
 presets.forEach((p,i)=>p.onclick=()=>applyCase(i));applyCase(1);
 const topics=[
  [255,313,31,31,'2D echocardiogram','How well does my heart pump?','Watch the chambers squeeze and refill. An ultrasound shows how the heart walls move and how the valves open and close.','Your doctor checks valve movement and the fraction of blood the left ventricle pumps out with each beat, then compares earlier scans if available.','Heart pump'],
