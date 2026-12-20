@@ -565,3 +565,17 @@ html:has(#topicSheet[open]){overflow:hidden}
 .helpSwitch:before{transition:transform .28s ease}
 .helpSwitch button{transition:color .25s}
 .helpPanels .serviceList:not([hidden]),#commonAnswers details[open] p{animation:answerIn .32s ease-out}}
+
+/* Compact health explorer on phones. Keep the artwork and its coordinates intact. */
+@media(max-width:600px){
+ #tech{padding:34px 0}
+ #tech .wrap{width:90%;max-width:420px}
+ #tech .wrap>small{font-size:11px;letter-spacing:.1em;margin-bottom:10px}
+ #tech h2{font-size:clamp(26px,7vw,32px);line-height:1.1;margin:0 auto 10px;max-width:100%;letter-spacing:-.045em}
+ #tech .wrap>p:not(.caveat){font-size:16px;line-height:1.35;max-width:36ch}
+ #tech .groups{margin:16px auto 0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+ #tech .groups button{font-size:14px;min-height:44px;padding:6px 3px}
+ #tech .atlas{margin:16px auto}
+ #tech .wheel{width:94%;max-width:min(52svh,360px)}
+ #tech .caveat{line-height:1.4}
+}

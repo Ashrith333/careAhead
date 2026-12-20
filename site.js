@@ -315,6 +315,7 @@ choose(0);
  const root=document.querySelector('#services'),switcher=root.querySelector('.helpSwitch');
  const buttons=[...switcher.querySelectorAll('button')];
  function show(index){
+   root.querySelectorAll("details[open]").forEach(item=>item.open=false);
    buttons.forEach((button,i)=>{
      button.setAttribute('aria-pressed',String(index===i));
      document.getElementById(button.getAttribute('aria-controls')).hidden=index!==i;
