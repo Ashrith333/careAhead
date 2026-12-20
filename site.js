@@ -60,7 +60,8 @@ document.querySelectorAll('#people details').forEach((d,i)=>d.ontoggle=()=>{
 const number=x=>Math.round(x).toLocaleString('en-IN');
 const money=x=>(x<0?'−':'')+'₹'+(Math.abs(x)>=1e7?(Math.abs(x)/1e7).toFixed(2)+' Cr':Math.abs(x)>=1e5?(Math.abs(x)/1e5).toFixed(2)+' lakh':number(Math.abs(x)));
 let period=1;
-const effects=[[3,0],[12,3],[20,5]];
+const years=[90/365,1,3,5,10];
+const periods=["90 days","1 year","3 years","5 years","10 years"];
 const populations=[[100000,120,85000],[10000,400,150000]];
 const cohortButtons=[...document.querySelectorAll('#population button')];
 function loadPopulation(i){
@@ -69,11 +70,15 @@ function loadPopulation(i){
  calculate();
 }
 const inputs=[
- ['Covered members',10000,500000,10000,number],
- ['Annual admissions per 1,000',30,600,5,number],
- ['Relative drop in admissions',0,35,1,x=>x+'%'],
- ['Average cost per stay',20000,200000,5000,x=>'₹'+number(x)],
- ['Extra renewals per 100 members',0,15,1,x=>'+'+x]
+ ['Covered lives',10000,500000,10000,number],
+ ['Annual hospitalisations per 1,000',30,600,5,number],
+ ['Potential admissions avoided',0,35,1,x=>x+'%'],
+ ['Average inpatient claim',20000,200000,5000,x=>'₹'+number(x)],
+ ['Extra renewals per 100 lives',0,15,1,x=>'+'+x],
+ ['Inpatient share of claims spend',10,100,5,x=>x+'%'],
+ ['Current incurred claims ratio',30,150,1,x=>x+'%'],
+ ['Members engaging with care',0,100,5,x=>x+'%'],
+ ['Engaged members returning',0,100,5,x=>x+'%']
 ];
 const range=inputs.map(([name,min,max,step],i)=>{
  const row=document.createElement('label');
@@ -85,13 +90,13 @@ const range=inputs.map(([name,min,max,step],i)=>{
 });
 const presets=[...document.querySelectorAll('#presets button')];
 function calculate(){
- const fraction=period===0?90/365:1;
+ const fraction=years[period];
  const vals=range.map((e,i)=>{
   const v=+e.value,s=inputs[i][4](v);
   e.previousElementSibling.value=s;e.setAttribute('aria-valuetext',s);return v
  });
  presets.forEach((p,i)=>p.setAttribute('aria-pressed',String(i===period)));
- const [n,rate,drop,amount,renewal]=vals;
+ const [n,rate,drop,amount,renewal,inpatient,icr,engaged,repeat]=vals;
  const before=n*rate/1000*fraction, avoided=before*drop/100,gross=avoided*amount;
  const monthly=rate*amount/12000,delta=monthly*drop/100;
  const rupees=x=>'₹'+x.toLocaleString('en-IN',{maximumFractionDigits:2});
@@ -104,22 +109,34 @@ function calculate(){
  $('#dial').style.setProperty('--fill',drop+'%');
  $('#saved').style.width=(100-drop)+'%';
  $('#spend').style.width='100%';
- const stats=[['Gross savings',money(gross)],['Per member this period',rupees(gross/n)],['Expected stays avoided',avoided.toLocaleString('en-IN',{maximumFractionDigits:1})]];
+ const fmt=x=>x.toLocaleString('en-IN',{maximumFractionDigits:2});
+ const annual=monthly*12*n*drop/100;
+ set('#totalLabel','Potential gross savings over '+periods[period]);
+ set('#total',money(gross));
+ $('#timeline').innerHTML=years.map((y,i)=>'<div class="'+(period===i?'highlight':'')+'"><span>'+periods[i]+'</span><i><em style="width:'+(annual?y*10:0)+'%"></em></i><b>'+money(annual*y)+'</b></div>').join('');
+ const stats=[['Hospital stays avoided',fmt(avoided)],['Saved per life over '+periods[period],rupees(gross/n)],['Annual savings per life',rupees(delta*12)]];
  $('#outcomes').innerHTML=stats.map(([s,v])=>'<div><b>'+v+'</b>'+s+'</div>').join('');
- effects[period]=[drop,renewal];
+ const metrics=(id,rows)=>$(id).innerHTML=rows.map(([k,v])=>'<div><span>'+k+'</span><strong>'+v+'</strong></div>').join('');
+ const reduction=inpatient*drop/100;
+ metrics('#claimsMetrics',[
+ ['Annual claims per 1,000 lives (inpatient)',rate+' → '+fmt(rate*(1-drop/100))],
+ ['Potential reduction in total medical claims cost',fmt(reduction)+'%'],
+ ['Illustrative incurred claims ratio (ICR)',icr+'% → '+fmt(icr*(1-reduction/100))+'%']
+ ]);
+ metrics('#engage',[['Members reached through care',number(n*engaged/100)],['Members with repeat engagement',number(n*engaged*repeat/10000)]]);
  const baseline=before*amount;
  $('#contrast').innerHTML=[['Current care',before,baseline],['With careAhead',before-avoided,baseline-gross]].map(([label,count,total])=>'<div><span>'+label+'</span><b>'+money(total)+'</b>'+number(count)+' admissions</div>').join('');
  set('#renew','75% → '+(75+renewal)+'%');
- set('#kept',number(n*renewal/100)+' additional renewals among '+number(n)+' eligible members');
+ set('#kept',number(n*renewal/100)+' additional lives renewed per year across '+number(n)+' eligible lives');
 }
 function applyCase(i){
- period=i;range[2].value=effects[i][0];range[4].value=effects[i][1];
+ period=i;
  range[4].parentElement.hidden=$('.retention').hidden=i===0;
- $('#horizon').textContent='Illustrative only · '+['First 90 days, prorated','First year','Third year alone'][i]+' · Hospital spending only, before programme and other costs.';
+ $('#horizon').textContent='Illustrative only · '+periods[i]+' cumulative'+' · Gross hospital savings before programme and other costs. No measured outcomes.';
  calculate();
 }
 cohortButtons.forEach((b,i)=>b.onclick=()=>loadPopulation(i));
-range[2].value=effects[period][0];range[4].value=effects[period][1];
+[100000,120,12,85000,3,80,85,70,60].forEach((v,i)=>range[i].value=v);
 loadPopulation(0);
 presets.forEach((p,i)=>p.onclick=()=>applyCase(i));applyCase(1);
 const topics=[

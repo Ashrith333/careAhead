@@ -3,9 +3,9 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>careAhead — Preventive care at home</title>
 <meta name="description" content="Home visits, doctor consultations and regular follow-ups for your family.">
-<link rel="icon" href="mark.svg?v=circle32"><link rel="stylesheet" href="style.css?v=impact2">
+<link rel="icon" href="mark.svg?v=circle32"><link rel="stylesheet" href="style.css?v=insights3">
 <meta name="theme-color" content="#002855">
-<script defer src="anatomy.js?v=circle32"></script><script defer src="site.js?v=impact2"></script></head>
+<script defer src="anatomy.js?v=circle32"></script><script defer src="site.js?v=insights3"></script></head>
 <body id="home">
 <header><a class="logo" href="#home" aria-label="CareAhead home"><img class="brand" src="wordmark.svg?v=circle32" alt="CareAhead"></a>
 <nav id="links"><a href="#people">For individuals</a><a href="#partners">For insurers</a><a href="#tech">Technology</a><a href="#faq">FAQs</a><button data-open="staff">Staff login</button></nav>
@@ -48,24 +48,31 @@
 <p class="caveat">For emergencies in India, call 112. Do not wait for a callback. These examples are educational only. A doctor decides which tests you need. AI could help organise results over time for your doctor to review.</p>
 </div></section>
 <section id="partners" class="wrap">
-<small>For insurers &amp; employers</small>
-<h2>More time at home.<br>Fewer avoidable stays.</h2>
-<p>What could fewer hospital stays mean for each member? Choose a starting point and adjust the numbers for your population.</p>
+<small>For Indian health insurers &amp; employers</small>
+<h2>What could earlier care save?</h2>
+<p>Explore potential savings for an individual, family floater or group health portfolio. Count each covered family member as one life.</p>
 <div id="population" role="group" aria-label="Illustrative populations"><button aria-pressed="true">General membership</button><button aria-pressed="false">Higher hospital use</button></div>
 <p class="note" id="context"></p>
-<div class="bench"><b>With careAhead</b><div id="presets" role="group" aria-label="Model period"><button>First 90 days</button><button aria-pressed="true">Year 1</button><button>Year 3</button></div></div>
+<div class="bench"><b>With careAhead</b><div id="presets" role="group" aria-label="Model period"><button>90 days</button><button aria-pressed="true">1 year</button><button>3 years</button><button>5 years</button><button>10 years</button></div></div>
 <p class="note" id="horizon"></p>
+<div class="headlineSavings"><div><span id="totalLabel"></span><strong id="total" aria-live="polite"></strong></div><div id="timeline" aria-label="Cumulative gross savings by period"></div></div>
 <div id="contrast" aria-label="Current care compared with careAhead"></div>
 <div class="quickSavings">Gross savings per member per month <b id="quickMonthly"></b></div><div class="panel">
 <div class="levers"><h3>Your assumptions</h3><div id="ranges"></div></div>
-<div class="results"><div class="mainmetric"><div><span>Illustrative gross savings</span><strong id="monthly" aria-live="polite"></strong><span>per member per month</span></div><div id="dial"><b id="multiple"></b>assumed drop</div></div>
-<div class="barlabel">Monthly hospital spend per member</div>
+<div class="results"><div class="mainmetric"><div><span>Illustrative gross savings</span><strong id="monthly" aria-live="polite"></strong><span>per member per month</span></div><div id="dial"><b id="multiple"></b><span>admissions<br>avoided</span></div></div>
+<div class="barlabel">Hospitalisation claims per member per month</div>
 <div class="barlabel">Current care <b id="currentSpend"></b></div><div class="bar"><div id="spend"></div></div>
 <div class="barlabel">With careAhead <b id="projectedSpend"></b></div><div class="bar"><div id="saved"></div></div>
 <div class="kpis" id="outcomes"></div>
-<div class="retention"><b>Members who renew</b><div id="renew"></div><div id="kept"></div><span>We start with 75 renewals per 100 members. Extra renewals are counted separately because their value depends on premiums and future claims.</span></div></div></div>
-<details><summary>How the estimates work</summary><p>These examples use hypothetical inputs, not measured results or population benchmarks. Monthly hospital spend per member equals annual admissions per 1,000 divided by 1,000, multiplied by the average cost per stay and divided by 12. Multiply by the assumed relative drop in admissions to get gross monthly savings per member. The model holds cost per stay constant.</p>
-<p>Period totals cover 90/365 of a year or one full year. Year 3 is shown separately. The starting reductions of 3%, 12% and 20% are adjustable. Programme costs, other medical spending and administration are excluded. Actual total costs could rise. Age alone does not establish higher hospital use.</p><p>Each eligible member has one renewal opportunity per year. For example, three extra renewals per 100 take the rate from 75% to 78%. The first 90 days exclude renewals.</p></details>
+<div class="benefits"><b>Cost of care &amp; claims</b><div id="claimsMetrics"></div>
+<b>Member engagement</b><div id="engage"></div>
+<div class="retention"><b>Annual member retention</b><div id="renew"></div><div id="kept"></div></div></div>
+</div></div>
+<details><summary>How the estimates work</summary>
+<p>These are illustrative scenarios, not measured results or industry benchmarks. One hospitalisation is modelled as one inpatient claim. The share of admissions avoided is the percentage of baseline stays that early care might prevent. For example, 12% means 12 out of every 100 expected stays.</p>
+<p>Annual gross savings equal covered lives × hospitalisations per 1,000 ÷ 1,000 × share avoided × average insurer cost per claim. Monthly savings per member divide that amount by covered lives and 12. The first 90 days use 90/365 of a year. Longer periods sum annual savings with constant membership, risk, utilisation and costs. There is no compounding, inflation or discounting.</p>
+<p>The cost of care estimate covers insurer-funded medical claims. Total claim cost reduction equals the inpatient share of claims spend multiplied by the share of admissions avoided. The incurred claims ratio (ICR) compares net incurred claims with net earned premium. The scenario applies the same percentage saving to net claims, holding premium, reinsurance terms and other claims constant. These two percentages are sensitivity estimates. Programme costs and administration are excluded. Actual total costs could rise.</p>
+<p>Engagement counts members completing at least one care interaction in the selected period. Repeat engagement counts those completing two or more. Renewals start at an illustrative 75% of eligible lives each year. Counts represent covered lives, not distinct policies. Renewal and engagement assumptions do not increase the savings estimate.</p></details>
 <details><summary>How a pilot would validate the model</summary><p>Compare total spending per member per month with a similar group, allowing for baseline risk, benefit differences and late claims. Include changes in outpatient spend and programme costs. Track seven-day discharge follow-up, 30-day readmissions, necessary referrals, patient experience and actual renewals separately. A drop in admissions alone cannot establish better care.</p></details>
 <button class="cta" data-open="contact" data-purpose="Partnership">Discuss a pilot</button>
 </section>
