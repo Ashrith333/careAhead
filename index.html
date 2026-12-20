@@ -3,9 +3,9 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>careAhead — Preventive care at home</title>
 <meta name="description" content="Home visits, doctor consultations and regular follow-ups for your family.">
-<link rel="icon" href="mark.svg?v=circle32"><link rel="stylesheet" href="style.css?v=family15">
+<link rel="icon" href="mark.svg?v=circle32"><link rel="stylesheet" href="style.css?v=story16">
 <meta name="theme-color" content="#002855">
-<script defer src="anatomy.js?v=family15"></script><script defer src="site.js?v=family15"></script></head>
+<script defer src="anatomy.js?v=story16"></script><script defer src="site.js?v=story16"></script></head>
 <body id="home">
 <header><a class="logo" href="#home" aria-label="CareAhead home"><img class="brand" src="wordmark.svg?v=circle32" alt="CareAhead"></a>
 <nav id="links"><a href="#people">For individuals</a><a href="#partners">For insurers</a><a href="#tech">Technology</a><a href="#faq">FAQs</a><button data-open="staff">Staff login</button></nav>
@@ -19,14 +19,14 @@
 <div class="choices"><button class="cta" data-open="contact">Talk to our team</button><a href="#people">Explore care</a></div></div>
 <div class="base"><button id="play" aria-label="Play video"></button></div>
 </section>
-<section id="people" class="wrap">
-<div class="benefitIntro"><small>For individuals &amp; families</small><h2>Care that puts you first<span>.</span></h2></div>
-<div class="benefitGrid"><article><img src="visit.webp" alt="A care team member talking with a woman at home" loading="lazy"><div class="perk"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M3 14 16 3l13 11M6 12v16h20V12"/><path stroke="#d95227" d="M16 14v9m-4.5-4.5h9"/></svg><div><h3>Care at home</h3><p>Meet your care team at home. Tell us which language you’re most comfortable speaking.</p></div></div><div class="perk"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M11 23 4 28l1-9a12 12 0 1 1 6 4Z"/><path stroke="#d95227" d="M16 8v7l5 3"/></svg><div><h3>Time to talk</h3><p>Bring your questions to each visit. We’ll talk through your reports and medicines at your pace.</p></div></div></article>
-<article><img src="check.webp" alt="A blood pressure check during a home visit" loading="lazy"><div class="perk"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M13 24a10.5 10.5 0 1 1 .1 0M21 21l8 8"/><path stroke="#d95227" d="M6 14h4l2-5 3 10 2-5h4"/></svg><div><h3>Spot changes early</h3><p>We track readings like blood pressure over time so your doctor can review changes early.</p></div></div><div class="perk"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M6 28v-3c0-5 5-8 10-8s10 3 10 8v3M16 14a5.5 5.5 0 1 1 .1 0"/><path stroke="#d95227" d="M19 24l3 3 7-8"/></svg><div><h3>Personalised care</h3><p>Your doctor uses your history and daily routine to plan follow-ups, including after a hospital stay.</p></div></div></article>
-<article><img src="family.webp" alt="Family members keeping in touch by video" loading="lazy"><div class="perk"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M6 3h20v26l-5-3-5 3-5-3-5 3Z"/><path stroke="#d95227" d="M11 8h10m-10 4h10m-10-4h3a4 4 0 0 1 0 8h-3l7 6"/></svg><div><h3>Clear costs upfront</h3><p>Before you decide, we’ll explain what’s included and what you may need to pay separately.</p></div></div><div class="perk"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 29C-9 11 8-3 16 9 24-3 41 11 16 29Z"/><path stroke="#d95227" d="M7 16h5l2-4 3 8 2-4h6"/></svg><div><h3>Peace of mind</h3><p>With your permission, we’ll share visit updates and next steps with a loved one, wherever they live.</p></div></div></article>
-</div>
+<section id="people" aria-labelledby="familyTitle">
+<div class="storyStage wrap">
+<div class="storyTitle"><small>For individuals &amp; families</small><h2 id="familyTitle">Care that puts you first<span>.</span></h2></div>
+<canvas id="careArt" width="1000" height="1000" aria-hidden="true"></canvas>
+<div class="storyCopy" aria-live="polite"><article><h3>Care at home</h3><p>Meet your care team at home. Tell us which language you’re most comfortable speaking.</p></article><article><h3>Time to talk</h3><p>Bring your questions to each visit. We’ll talk through your reports and medicines at your pace.</p></article><article><h3>Spot changes early</h3><p>We track readings like blood pressure over time so your doctor can review changes early.</p></article><article><h3>Personalised care</h3><p>Your doctor uses your history and daily routine to plan follow-ups, including after a hospital stay.</p></article><article><h3>A plan you can follow</h3><p>After each visit, you’ll know what to track, when to follow up and who to contact with questions.</p></article><article><h3>Peace of mind</h3><p>With your permission, we’ll share visit updates and next steps with a loved one, wherever they live.</p></article></div>
+<div class="storyNav"><button aria-label="Previous benefit" id="backCare">↑</button><div id="steps"></div><button aria-label="Next benefit" id="nextCare">↓</button></div>
 <button data-open="contact" class="cta localCare">Check availability in your area</button>
-</section>
+</div></section>
 <section id="tech"><div class="wrap">
 <small>Inside careAhead &nbsp; / &nbsp; Interactive demo</small>
 <h2>What do your tests tell you?</h2>
