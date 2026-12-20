@@ -3,9 +3,9 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>careAhead — Preventive care at home</title>
 <meta name="description" content="Home visits, doctor consultations and regular follow-ups for your family.">
-<link rel="icon" href="mark.svg?v=circle32"><link rel="stylesheet" href="style.css?v=compare10">
+<link rel="icon" href="mark.svg?v=circle32"><link rel="stylesheet" href="style.css?v=totals11">
 <meta name="theme-color" content="#002855">
-<script defer src="anatomy.js?v=circle32"></script><script defer src="site.js?v=compare10"></script></head>
+<script defer src="anatomy.js?v=circle32"></script><script defer src="site.js?v=totals11"></script></head>
 <body id="home">
 <header><a class="logo" href="#home" aria-label="CareAhead home"><img class="brand" src="wordmark.svg?v=circle32" alt="CareAhead"></a>
 <nav id="links"><a href="#people">For individuals</a><a href="#partners">For insurers</a><a href="#tech">Technology</a><a href="#faq">FAQs</a><button data-open="staff">Staff login</button></nav>
@@ -50,28 +50,13 @@
 <section id="partners" class="wrap">
 <small>For Indian health insurers &amp; employers</small>
 <h2>What could earlier care save?</h2>
-<p>Start with two illustrative insurers covering 10,000 higher-risk patients each. Choose a portfolio size, then adjust how many of Insurer B’s patients receive careAhead.</p>
 <div class="reach">
-<div class="sizeOptions" role="group" aria-label="Total patients in the sample"><button data-size="10000">10,000</button><button data-size="25000">25,000</button><button data-size="50000">50,000</button><button data-size="100000">1 lakh</button></div>
-<p id="portfolioCaption"></p><div class="distribution"><label for="coverage"><b id="assigned"></b> with careAhead</label><span><b id="remaining"></b> usual care only</span></div>
-<input type="range" id="coverage" min="0" max="100" step="1" value="100" aria-label="Share of patients attributed to careAhead">
-</div>
-<div class="impact">
-<div class="impactTop"><div aria-live="polite"><small>Illustrative gross savings · 3 years</small><strong id="savings"></strong><span>Potential treatment costs avoided</span></div>
-<div class="impactRate"><strong id="effective"></strong><span>fewer potentially avoidable stays across the sample</span></div></div>
-<div class="tenYear">
-<div><span>Insurer A</span><b id="baseCount"></b><i></i>Usual care only</div>
-<div><span>Insurer B + careAhead</span><b id="newCount"></b><i id="newBar"></i><span id="reachLabel"></span></div>
-<div><span>Three-year difference</span><b id="prevented"></b>hospital stays avoided</div>
-</div>
-<div class="milestones"><span>Cumulative gross savings</span>
-<div>1 year<b></b></div><div>2 years<b></b></div><div class="sweet">3 years<b></b></div><div>5 years<b></b></div></div>
-</div>
-<div class="scaling"><h3>How savings scale</h3><p>Illustrative three-year gross savings by number of patients receiving careAhead</p><div id="growth"></div></div>
-<div class="evidence"><small>India · Published research</small>
-<h3>What did an Indian insurer observe?</h3>
-<div><p><b>31% fewer claims</b>Engaged participants averaged 1.02 claims compared with 1.48 among non-engaged participants.</p><p><b>₹1.72 in estimated savings</b>For every ₹1 spent on coaching, researchers estimated ₹1.72 in lower claim costs.</p></div>
-<a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC12958397/">ABHI–Zyla observational study · 29,463 participants</a><span> · Separate from careAhead. The study cannot establish cause and effect.</span></div>
+<div id="patientsLabel">Patients receiving careAhead</div>
+<div class="sizeOptions" role="group" aria-labelledby="patientsLabel"><button data-size="10000" aria-pressed="true">10,000</button><button data-size="25000">25,000</button><button data-size="50000">50,000</button><button data-size="100000">1,00,000</button></div>
+<div class="totals" aria-live="polite" aria-atomic="true">
+<div>Illustrative cumulative gross savings</div>
+<ul><li>1 year<b data-years="1"></b></li><li>2 years<b data-years="2"></b></li><li>3 years<b data-years="3"></b></li><li>5 years<b data-years="5"></b></li></ul>
+</div></div>
 <div class="pilot"><div><small>For insurance partners</small><h3>Test the impact with your members.</h3><p>Choose a group together and measure total cost per life, seven-day follow-up, 30-day readmissions and member renewals.</p></div>
 <button class="cta" data-open="contact" data-purpose="Partnership">Discuss a pilot</button></div>
 </section>

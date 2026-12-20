@@ -232,34 +232,18 @@ function selectTest(i){
 $('#advance').onclick=()=>choose((group*8+selected+1)%allTopics.length);
 choose(0);
 
-// Illustrative three-year scenario. Totals scale with attributed lives.
+// Illustrative full-attribution scenario, expressed in paise to preserve rounding.
 (()=>{
- const savingsPerLife=9493.2;
- const fmt=x=>x.toLocaleString('en-IN',{maximumFractionDigits:3});
- const money=x=>x>=1e7?'₹'+(x/1e7).toFixed(2)+' Cr':x>=1e5?'₹'+(x/1e5).toFixed(2)+' lakh':'₹'+fmt(Math.round(x));
+ const annualPaise=316440;
  const sizes=[...document.querySelectorAll('[data-size]')];
- const range=$('#coverage'),set=(id,value)=>$('#'+id).textContent=value;
- let total=10000;
- function update(){
-  const share=+range.value/100,enrolled=Math.round(total*share);
-  const rate=150, target=30;
-  const baseline=total*3*rate/1000, avoided=baseline*share*target/100;
-  const saving=enrolled*savingsPerLife;
-  set('portfolioCaption','Insurer B · '+fmt(total)+' patients');
-  sizes.forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.size===total)));
-  set('assigned',fmt(enrolled));set('remaining',fmt(total-enrolled));
-  range.setAttribute('aria-valuetext',fmt(enrolled)+' of '+fmt(total)+' patients, '+range.value+'%');
-  set('savings',money(saving));set('effective',fmt(share*target)+'%');
-  set('baseCount',fmt(baseline)+' stays');set('newCount',fmt(baseline-Math.round(avoided))+' stays');
-  set('reachLabel',fmt(enrolled)+' of '+fmt(total)+' assigned');
-  $('#newBar').style.width=(100-share*target)+'%';
-  set('prevented',fmt(Math.round(avoided)));
-  document.querySelectorAll('.milestones b').forEach((b,i)=>b.textContent=money(saving*[1,2,3,5][i]/3));
-  $('#growth').innerHTML=sizes.map(b=>{
-   const n=+b.dataset.size;
-   return '<div><span>'+fmt(n)+'</span><i><em style="width:'+n/1000+'%"></em></i><b>'+money(n*savingsPerLife)+'</b></div>';
-  }).join('');
+ const totals=document.querySelectorAll('[data-years]');
+ function display(size){
+  sizes.forEach(b=>b.setAttribute('aria-pressed',String(b===size)));
+  totals.forEach(el=>{
+   const paise=annualPaise*Number(size.dataset.size)*Number(el.dataset.years);
+   el.textContent='₹'+(Math.round(paise/1e7)/100).toFixed(2)+' Cr';
+  });
  }
- sizes.forEach(b=>b.onclick=()=>{total=+b.dataset.size;update()});
- range.oninput=update;update();
+ sizes.forEach(b=>b.onclick=()=>display(b));
+ display(sizes[0]);
 })();
