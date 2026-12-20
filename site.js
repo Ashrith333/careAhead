@@ -152,8 +152,6 @@ const extras=[
 ];
 const allTopics=topics.concat(extras.map(([x,y,icon,label,q,s,r,m])=>[x,y,28,30,label,q,s,r,label,m,icon]));
 const groupButtons=[...document.querySelectorAll('.groups button')];
-const finder=$('#finder');
-finder.innerHTML=groupButtons.map((b,g)=>'<optgroup label="'+b.textContent.replace('&','&amp;')+'">'+allTopics.slice(g*8,g*8+8).map((v,i)=>'<option value="'+(g*8+i)+'">'+v[8]+' · '+v[5]+'</option>').join('')+'</optgroup>').join('');
 let group=0;
 function choose(n){
  group=Math.floor(n/8);
@@ -165,15 +163,34 @@ function choose(n){
  selectTest(n%8);
 }
 groupButtons.forEach((b,i)=>b.onclick=()=>choose(i*8));
-finder.onchange=()=>choose(+finder.value);
 
+const compactView=matchMedia('(max-width:900px)');
+const sheet=$('#topicSheet'), panel=$('.focus');
+const spacer=document.createElement('div');
+spacer.setAttribute('aria-hidden','true');
+function showTopic(i){
+ selectTest(i);
+ if(!compactView.matches || !sheet.showModal) return;
+ spacer.style.height=panel.offsetHeight+'px';
+ panel.replaceWith(spacer);
+ sheet.append(panel);
+ sheet.showModal();
+ sheet.scrollTop=0;
+}
+sheet.addEventListener('close',()=>{
+ spacer.replaceWith(panel);
+});
+sheet.addEventListener('click',event=>{
+ if(event.target===sheet && event.clientY<sheet.getBoundingClientRect().top) sheet.close();
+});
+compactView.addEventListener('change',()=>{if(sheet.open)sheet.close()});
 const lenses=topics.map((topic,i)=>{
  const a=(i-2)*Math.PI/4,button=document.createElement('button');
  button.style.left=(50+40*Math.cos(a))+'%';
  button.style.top=(48+40*Math.sin(a))+'%';
  button.innerHTML='<canvas width="144" height="144" aria-hidden="true"></canvas><span>'+topic[8]+'</span>';
  button.setAttribute('aria-label',topic[8]+' — '+topic[4]);
- button.onclick=()=>selectTest(i);
+ button.onclick=()=>showTopic(i);
  $('#orbit').append(button);
  return {button,c:button.firstChild.getContext('2d')};
 });
@@ -255,8 +272,8 @@ $('#motion').onclick=()=>{playing=!playing;refresh()};
 
 function selectTest(i){
  selected=i;
+ if(sheet.open)sheet.scrollTop=0;
  const [, , , ,title,question,shows,review]=topics[i];
- finder.value=String(group*8+i);
  $('#measure').textContent=topics[i][9];
  $('#shows').classList.toggle('urgent',/112|emergency|urgent/i.test(shows));
  $('#test').textContent=title;
