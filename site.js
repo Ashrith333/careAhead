@@ -57,35 +57,6 @@ document.querySelectorAll('#people details').forEach((d,i)=>d.ontoggle=()=>{
  if(d.open){$('#portrait').src=photos[i][0]+'.webp';$('#portrait').alt=photos[i][1]}
 });
 
-const number=x=>Math.round(x).toLocaleString('en-IN');
-const money=x=>(x<0?'−':'')+'₹'+(Math.abs(x)>=1e7?(Math.abs(x)/1e7).toFixed(2)+' Cr':Math.abs(x)>=1e5?(Math.abs(x)/1e5).toFixed(2)+' lakh':number(Math.abs(x)));
-let period=2,portfolio=0;
-const years=[90/365,1,3,5,10];
-const settlements=[44000,59000];
-const cohortButtons=[...document.querySelectorAll('#population button')];
-const presets=[...document.querySelectorAll('#presets button')];
-function renderPortfolio(){
- const amount=settlements[portfolio],duration=years[period];
- const count=1000*duration,baseline=count*amount,avoided=count*.05,saving=avoided*amount;
- const set=(id,x)=>$(id).textContent=x;
- cohortButtons.forEach((b,i)=>b.setAttribute('aria-pressed',String(i===portfolio)));
- presets.forEach((b,i)=>b.setAttribute('aria-pressed',String(i===period)));
- set('#portfolio','Per 1,000 claims a year');
- set('#totalLabel','Potential gross savings over '+presets[period].textContent);
- set('#total',money(saving));set('#stays','About '+number(avoided)+' hospital stays avoided');
- set('#today',money(baseline));set('#future',money(baseline-saving));
- $('#after').style.width='95%';
- set('#scenario','Illustration only · 5% fewer stays at ₹'+number(amount)+' per settled claim. No measured outcomes.');
- const rows=[
- ['Hospital stays','Across the period',number(count),number(count-avoided)],
- ['Monthly spend','Average for the group',money(baseline/duration/12),money((baseline-saving)/duration/12)]
- ];
- $('#keyFigures').innerHTML=rows.map(([label,detail,x,y])=>'<tr><th scope="row">'+label+'<span>'+detail+'</span></th><td>'+x+'</td><td>'+y+'</td></tr>').join('');
- set('#basis','Pazcare reports average settled amounts of about ₹44,000 for employees and ₹59,000 for covered parents. We use settlements rather than amounts billed. A parent’s age alone does not determine medical risk.');
-}
-cohortButtons.forEach((b,i)=>b.onclick=()=>{portfolio=i;renderPortfolio()});
-presets.forEach((b,i)=>b.onclick=()=>{period=i;renderPortfolio()});
-renderPortfolio();
 const topics=[
  [255,313,31,31,'2D echocardiogram','How well does my heart pump?','Watch the chambers squeeze and refill. An ultrasound shows how the heart walls move and how the valves open and close.','Your doctor checks valve movement and the fraction of blood the left ventricle pumps out with each beat, then compares earlier scans if available.','Heart pump'],
  [271,303,19,22,'Coronary calcium CT','Is there calcium in my heart arteries?','The bright flecks represent calcium in plaque in the artery wall. A CT scan measures this build-up. The score alone cannot tell you how blocked an artery is.','When a prevention decision is uncertain, your doctor may use the score alongside cholesterol, blood pressure and family history.','Calcium'],

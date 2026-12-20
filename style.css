@@ -425,3 +425,40 @@ html:has(#topicSheet[open]){overflow:hidden}
 .qualityGrid b{display:block;color:#006749;font-size:19px;margin-bottom:6px}
 #partners .note a{text-decoration:underline;text-underline-offset:3px}
 @media(max-width:760px){.qualityGrid{grid-template-columns:1fr;gap:16px}.brief th:first-child{width:37%}.brief td{font-size:clamp(13px,3.65vw,18px)}}
+.impact,.pilot{background:linear-gradient(120deg,#052544,#054f43);color:white;border-radius:30px;margin-top:34px;overflow:hidden}
+.impactTop,.tenYear,.milestones,.pilot,.evidence>div{display:grid;align-items:center;gap:5%;padding:36px 5%;grid-template-columns:1.45fr 1fr}
+.impact small,.pilot small{color:#98efd0!important;margin:0 0 14px;letter-spacing:.1em}
+.impactTop strong{display:block;font-size:clamp(46px,6.5vw,94px);font-weight:600;color:#9efacb;margin-bottom:12px}
+.impactRate{border-left:1px solid #ffffff40;padding-left:15%}
+.tenYear{grid-template-columns:1fr 1fr .85fr;padding-top:24px;border-top:1px solid #ffffff29;font-size:15px;color:#d2e4ef}
+.tenYear b,.milestones b{display:block;font-size:clamp(23px,2.8vw,39px);letter-spacing:-.045em;line-height:1.28;color:#fff;margin:6px 0}
+.tenYear i{display:block;background:#b0c9d9;height:7px;border-radius:8px;margin:12px 0}
+.tenYear div+div i{background:#81efb4;width:80%}
+.tenYear div+div b{color:#9efacb}
+.milestones{grid-template-columns:1.3fr repeat(4,1fr);gap:2%;padding-block:22px;background:#d9f6e9;color:#0b5445;font-size:15px}
+.milestones b{color:#005844;font-size:clamp(17px,1.8vw,25px)}
+.evidence{margin:50px 0 34px;font-size:15px;color:#405c70}
+.evidence h3,.pilot h3{font-size:clamp(26px,3vw,42px);line-height:1.1;letter-spacing:-.045em;margin:0;color:var(--ink)}
+.evidence>div{grid-template-columns:1fr 1fr;padding:20px 0;align-items:start}
+.evidence p,.pilot p{margin:0;font-size:17px}
+.evidence b{display:block;font-size:clamp(21px,2vw,27px);letter-spacing:-.035em;color:#00694e;margin-bottom:5px}
+.evidence a{text-decoration:underline;text-underline-offset:3px}
+.pilot{grid-template-columns:1fr auto}
+.pilot h3{color:white}
+.pilot p{margin-top:14px;color:#d6e8f0;max-width:640px}
+#partners .pilot .cta{background:#a3f6cd;color:#003f39;margin:0;justify-self:start;padding:17px 28px}
+#partners .pilot .cta:hover{background:white}
+@media(max-width:740px){
+.impactTop,.tenYear,.milestones,.pilot,.evidence>div{grid-template-columns:1fr 1fr;gap:20px 12px;padding:24px 6%}
+.impactTop,.pilot,.evidence>div{grid-template-columns:1fr}
+.impactTop strong{font-size:clamp(45px,12.5vw,72px)}
+.impactRate,.tenYear div:last-child{border:0;display:flex;align-items:center;padding:0;gap:14px;line-height:1.2}
+.impactRate strong{font-size:39px;margin:0}
+.impactTop span,.tenYear{font-size:14px}
+.tenYear b{font-size:clamp(19px,5.6vw,32px)}
+.tenYear div:last-child,.milestones span{grid-column:1/-1}
+.tenYear div:last-child span{display:none}
+.milestones{gap:12px}
+.milestones b{font-size:21px;margin:0}
+.evidence>div{padding-inline:0}
+}
