@@ -53,7 +53,7 @@ play.onclick=()=>video.paused?start():video.pause();
 videoState();if(!reduced)start();
 
 const topics=[
- [255,313,31,31,'2D echocardiogram','How well does my heart pump?','Watch the lower chambers fill, then squeeze. Blue shows blood heading to the lungs. Red shows oxygen-rich blood heading to the body. An echo shows how the walls and valves move.','Your doctor checks valve movement and the fraction of blood the left ventricle pumps out with each beat, then compares earlier scans if available.','Heart pump'],
+ [255,313,31,31,'2D echocardiogram','How well does my heart pump?','An echo shows how your heart pumps and how its valves move. Blue shows blood going to the lungs, red to the body.','Your doctor can compare the pumping strength and valve movement with earlier scans.','Heart pump'],
  [271,303,19,22,'Coronary calcium CT','Is there calcium in my heart arteries?','The bright flecks represent calcium in plaque in the artery wall. A CT scan measures this build-up. The score alone cannot tell you how blocked an artery is.','When a prevention decision is uncertain, your doctor may use the score alongside cholesterol, blood pressure and family history.','Calcium'],
  [248,295,31,29,'Electrocardiogram · ECG','Is my heartbeat regular?','Each cluster of waves records electrical activity during a heartbeat. The spacing between beats helps reveal rhythm changes.','Your doctor compares the tracing with symptoms. If episodes come and go, they may suggest monitoring for longer.','Rhythm'],
  [302,403,22,25,'Blood and urine tests','How well are my kidneys filtering?','The filter lets waste pass while keeping most proteins in the blood. Blood creatinine helps estimate filtration (eGFR). A urine test checks for leaking albumin.','Your doctor reviews both results over time and may repeat a test to see if a change persists.','Kidneys'],
@@ -207,11 +207,12 @@ function draw(t){
 }
 let last=-100;
 function run(t){if(t-last>32){draw(t);last=t}if(visible&&playing)frame=requestAnimationFrame(run)}
-function refresh(){cancelAnimationFrame(frame);draw(performance.now());if(visible&&playing)frame=requestAnimationFrame(run);$('#motion').textContent=playing?'Pause animation':'Play animation'}
+function refresh(){cancelAnimationFrame(frame);draw(performance.now());if(visible&&playing)frame=requestAnimationFrame(run);const control=$('#motion');control.classList.toggle('paused',!playing);control.title=playing?'Pause animation':'Play animation';control.setAttribute('aria-label',control.title)}
 new IntersectionObserver(([entry])=>{visible=entry.isIntersecting;refresh()}).observe(canvas);
 $('#motion').onclick=()=>{playing=!playing;refresh()};
 
 function selectTest(i){
+ $('.focus .measure').open=false;
  selected=i;
  if(sheet.open)sheet.scrollTop=0;
  const [, , , ,title,question,shows,review]=topics[i];
@@ -227,7 +228,6 @@ function selectTest(i){
  if(playing)$('#zoom').animate([{transform:'scale(.74)',opacity:.3},{transform:'scale(1)',opacity:1}],{duration:350});
  refresh();
 }
-$('#advance').onclick=()=>choose((group*8+selected+1)%allTopics.length);
 choose(0);
 
 // Scroll-linked point illustrations. The plain document remains readable without motion.
